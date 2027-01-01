@@ -14,16 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          path: pezzi
-      - uses: actions/checkout@v4
-        with:
           ref: main
           path: casa
       - name: Ricomponi e controlla
         run: |
-          for n in sito programmi aggiunta; do cat pezzi/${n}_* > $n.tar; done
+          gh release download carico --repo "$GITHUB_REPOSITORY" --dir pezzi
+          for n in sito programmi nuova; do cat pezzi/${n}_* > $n.tar; done
           sha256sum -c pezzi/somme.txt
-          for n in sito programmi aggiunta; do tar xf $n.tar; done
+          for n in sito programmi nuova; do tar xf $n.tar; done
           ls -l programmi
       - name: Programmi
         run: gh release create "giochi-$(date +%Y%m%d-%H%M)" programmi/* --repo "$GITHUB_REPOSITORY" --target main --title "I giochi di Ducky" --notes "" --latest
