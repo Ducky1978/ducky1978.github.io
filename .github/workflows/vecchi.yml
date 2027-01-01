@@ -1,0 +1,40 @@
+name: Vecchi
+on:
+  push:
+    branches: [pezzi]
+    paths: [prova_vecchi.js, .github/workflows/vecchi.yml]
+permissions:
+  contents: write
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ["1.8.0", "1.12.0", "1.15.0", "1.20.0", "1.25.0", "1.30.0"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: casa
+      - name: Prova
+        continue-on-error: true
+        run: |
+          D=casa/diariodivita
+          if gh release download carico --pattern prova_diario.tar; then mkdir -p nuovo; tar xf prova_diario.tar -C nuovo; D=nuovo; fi
+          docker run --rm --ipc=host -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright -e PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 -v "$PWD:/w" -w /w mcr.microsoft.com/playwright:v${{ matrix.v }}-focal bash -c "npm init -y > /dev/null; npm i --no-save playwright@${{ matrix.v }} > /dev/null 2>&1; node prova_vecchi.js ${{ matrix.v }} $D" 2>&1 | tee giro.txt
+          sudo chown -R $USER esiti || mkdir -p esiti
+          [ -f esiti/v${{ matrix.v }}.txt ] || cp giro.txt esiti/v${{ matrix.v }}.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - name: Esiti
+        if: always()
+        run: |
+          T=$RUNNER_TEMP/esiti_v
+          cp -r esiti $T
+          git config user.name "Ducky1978"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do git fetch -q origin pezzi; git reset -q --hard FETCH_HEAD; mkdir -p esiti; cp $T/v${{ matrix.v }}* esiti/; git add -A esiti; git commit -q -m "Esiti ${{ matrix.v }}"; git push -q origin HEAD:pezzi && break; sleep $((RANDOM % 6 + 1)); done
