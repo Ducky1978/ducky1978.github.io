@@ -1,0 +1,34 @@
+name: Safari
+on:
+  push:
+    branches: [pezzi]
+    paths: [prova_safari.py, .github/workflows/safari.yml]
+permissions:
+  contents: write
+jobs:
+  prova:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { modo: pw, os: ubuntu-latest }
+          - { modo: sim, os: macos-latest }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prova
+        continue-on-error: true
+        run: |
+          python3 -m venv v
+          if [ ${{ matrix.modo }} = pw ]; then v/bin/pip -q install playwright; v/bin/playwright install --with-deps webkit > /dev/null; else v/bin/pip -q install selenium; sudo safaridriver --enable; xcrun simctl list devices available | grep iPad; fi
+          v/bin/python prova_safari.py ${{ matrix.modo }}
+      - name: Esiti
+        if: always()
+        run: |
+          T=$RUNNER_TEMP/esiti_${{ matrix.modo }}
+          mkdir -p esiti
+          cp -r esiti $T
+          git config user.name "Ducky1978"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do git fetch -q origin pezzi; git reset -q --hard FETCH_HEAD; mkdir -p esiti; cp $T/${{ matrix.modo }}* esiti/; git add -A esiti; git commit -q -m "Esiti ${{ matrix.modo }}"; git push -q origin HEAD:pezzi && break; sleep 3; done
