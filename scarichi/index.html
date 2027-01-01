@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>I download di Ducky</title>
+<link rel="icon" type="image/png" sizes="192x192" href="../papaveri_192.png"><link rel="apple-touch-icon" sizes="180x180" href="../papaveri_180.png"><meta name="theme-color" content="#123A28">
+<style>
+:root { --panno: #17472F; --panno2: #0F3221; --legno: #6B3A1E; --legno2: #4A2612; --oro: #E4B95B; --carta: #FBF1DC; --scritta: #3A2112; --spenta: #6A4C35; }
+* { box-sizing: border-box; }
+html { background: var(--panno2); }
+body { margin: 0; min-height: 100vh; color: var(--scritta); font: 18px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; background: radial-gradient(120% 70vh at 50% 0, #236242, var(--panno) 55%, var(--panno2)); }
+h1, h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.15; margin: 0; }
+header { text-align: center; color: #FFF3D6; padding: max(22px, env(safe-area-inset-top)) 16px 20px; }
+header img { height: 104px; width: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+h1 { font-size: clamp(32px, 6.5vw, 50px); margin-top: 8px; color: var(--oro); text-shadow: 0 2px 0 #3A2112, 0 4px 14px rgba(0,0,0,.4); }
+main { max-width: 860px; margin: 0 auto; padding: 0 16px 48px; }
+.somma { display: flex; justify-content: center; align-items: baseline; gap: 14px; padding: 16px 24px; border-radius: 20px; color: #F4DFBB; background: linear-gradient(var(--legno), var(--legno2)); box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,160,.3); font-size: 21px; }
+.somma b { font-size: 54px; line-height: 1; color: var(--oro); }
+b { font-variant-numeric: tabular-nums; }
+ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+li { display: grid; grid-template-columns: 76px 1fr auto; gap: 4px 16px; align-items: center; padding: 14px 18px 14px 14px; border-radius: 20px; background: var(--carta); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+li img { width: 76px; height: 76px; border-radius: 17px; object-fit: contain; }
+h2 { font-size: 23px; } p { margin: 3px 0 0; color: var(--spenta); font-size: 16px; }
+.ora { text-align: right; } .ora b { display: block; font-size: 44px; line-height: 1; } .ora span { font-size: 15px; color: var(--spenta); }
+.prima { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 0 0; padding: 10px 0 0; border-top: 2px solid #EBDCC0; font-size: 16px; color: var(--spenta); align-items: center; }
+.prima span { padding: 3px 12px; border-radius: 10px; background: #EBDCC0; color: var(--scritta); } .prima strong { margin-left: auto; color: var(--scritta); }
+.avviso { text-align: center; color: #FFF3D6; padding: 18px; } .avviso:empty { display: none; }
+@media (max-width: 480px) { main { padding: 0 12px 40px; } li { grid-template-columns: 58px 1fr auto; gap: 4px 12px; padding: 12px; } li img { width: 58px; height: 58px; border-radius: 13px; } h2 { font-size: 20px; } .ora b { font-size: 36px; } }
+</style>
+</head>
+<body>
+<header><img src="../papera_gomma.webp" alt=""><h1>I download di Ducky</h1></header>
+<main>
+<div class="somma"><b id="tutti">…</b>in tutto</div>
+<p class="avviso" id="avviso" role="status"></p>
+<ul id="app"></ul>
+</main>
+<script>
+const APP = [{"nome": "NinjaTris", "icona": "ninjatris.webp", "file": ["NinjaTris.exe", "NinjaTris.apk"]}, {"nome": "La Tombola di Ducky", "icona": "latomboladiducky.webp", "file": ["La.Tombola.di.Moricone.exe", "La.Tombola.di.Moricone.apk"], "altro": "La-Tombola-di-Ducky"}, {"nome": "Il Gioco della Papera", "icona": "ilgiocodellapapera.webp", "file": ["Il-Gioco-della-Papera.exe", "Il-Gioco-della-Papera.apk"]}, {"nome": "Diario di Vita", "icona": "diariodivita.webp", "file": ["DiarioDiVita.apk"]}, {"nome": "PiantaLaPianta", "icona": "piantalapianta.webp", "file": ["PiantaLaPianta-PC.html", "PiantaLaPianta.apk"]}, {"nome": "Lista della Spesa", "icona": "listadellaspesa.webp", "file": ["ListaDellaSpesa.apk"], "altro": "Listadellaspesa", "tag": true}, {"nome": "Solo la Lampadina", "icona": "sololalampadina.webp", "file": ["SoloLaLampadina-Setup.exe", "SoloLaLampadina.apk"], "altro": "SoloLaLampadina", "tag": true}, {"nome": "La Tombola dell'Oca", "icona": "latomboladelloca.webp", "file": ["La-Tombola-dell-Oca.exe"]}, {"nome": "100Tris", "icona": "100tris.webp", "file": ["100Tris.exe", "100Tris.apk"]}, {"nome": "TicTacQuack", "icona": "tictacquack.webp", "file": ["TicTacQuack.exe", "TicTacQuack.apk"]}, {"nome": "RunningDucks", "icona": "runningducks.webp", "file": ["RunningDucks.exe", "RunningDucks.apk"]}, {"nome": "QuackMatch", "icona": "quackmatch.webp", "file": ["QuackMatch.exe", "QuackMatch.apk"]}, {"nome": "ForzaQuack!", "icona": "forzaquack.webp", "file": ["ForzaQuack.exe", "ForzaQuack.apk"]}, {"nome": "PaperDama", "icona": "paperdama.webp", "file": ["PaperDama.exe", "PaperDama.apk"]}, {"nome": "Nomi Cose Papere", "icona": "nomicosepapere.webp", "file": ["Nomi-Cose-Papere.exe", "Nomi-Cose-Papere.apk"]}, {"nome": "PC Scattante", "icona": "pcscattante.webp", "file": ["PC-Scattante.exe"]}, {"nome": "PC Scattante per Windows 7", "icona": "pcscattanteperwindows7.webp", "file": ["PC-Scattante-Windows7.exe"]}, {"nome": "PrimaThunder", "icona": "primathunder.webp", "file": ["PrimaThunder.exe"]}, {"nome": "Papera per Roblox", "icona": "paperaperroblox.webp", "file": ["Papera-gioco-di-prova.rbxlx"]}];
+const CASA = "ducky1978.github.io", TIPO = { apk: "Android", exe: "Computer", html: "Computer", rbxlx: "Computer" }, num = n => n.toLocaleString("it-IT"), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const prendi = u => fetch(u, { cache: "no-store" }).then(r => { if (!r.ok) throw r.status; return r.json(); }), numero = t => t.replace(/^v/i, "");
+// le versioni di un programma: [{ v, n, tipi, ora }], la prima e' quella di adesso
+function conta(a, R, S, V) {
+  const ver = V[a.file.find(f => /\.apk$/.test(f))] || "", M = new Map(), piu = (v, n, f) => { const x = M.get(v) || { v, n: 0, tipi: {} }; x.n += n; const t = TIPO[f.split(".").pop()]; x.tipi[t] = (x.tipi[t] || 0) + n; M.set(v, x); };
+  const ultima = a.tag ? numero((R[a.altro][0] || { tag_name: "" }).tag_name) : ver; piu(ultima, 0, a.file[0]);
+  R[CASA].forEach(r => r.assets.forEach(x => { if (a.file.includes(x.name)) piu(ultima, x.download_count, x.name); }));
+  for (const f of a.file) for (const s of S[f] || []) piu(s.v, s.n, f);
+  if (a.altro) R[a.altro].forEach(r => r.assets.forEach(x => { if (a.file.includes(x.name)) piu(numero(r.tag_name), x.download_count, x.name); }));
+  const ora = M.get(ultima); M.delete(ultima); return [ora, ...[...M.values()].filter(x => x.n).sort((p, q) => q.v.localeCompare(p.v, "it", { numeric: true }))];
+}
+function mostra(D) {
+  let T = 0; const L = APP.map(a => { const c = conta(a, D.R, D.S, D.V), t = c.reduce((s, x) => s + x.n, 0); T += t; return [a, c, t]; }), U = document.getElementById("app"); U.replaceChildren();
+  for (const [a, c, t] of L) {
+    const li = el("li"), im = el("img"), d = el("div"), o = el("div", "ora"); im.src = "../icone/" + a.icona; im.alt = ""; d.append(el("h2", "", a.nome), el("p", "", Object.entries(c[0].tipi).filter(x => x[1]).map(x => x[0] + " " + num(x[1])).join(" · ")));
+    o.append(el("b", "", num(c[0].n)), el("span", "", c[0].v ? "versione " + c[0].v : "versione di ora")); li.append(im, d, o);
+    if (c.length > 1) { const p = el("div", "prima", "Prima:"); for (const x of c.slice(1)) p.append(el("span", "", (x.v || "più vecchia") + ": " + num(x.n))); p.append(el("strong", "", "Totale " + num(t))); li.append(p); } U.append(li);
+  }
+  document.getElementById("tutti").textContent = num(T);
+}
+(async () => {
+  const avviso = document.getElementById("avviso"), K = "ducky_scarichi"; let D;
+  try {
+    const N = [CASA, ...new Set(APP.map(a => a.altro).filter(Boolean))], [S, W, ...Q] = await Promise.all([prendi("storico.json"), prendi("../aggiorna/versioni.json"), ...N.map(n => prendi("https://api.github.com/repos/Ducky1978/" + n + "/releases?per_page=100"))]);
+    const V = {}; for (const x of Object.values(W)) V[x.apk] = x.v; D = { S, V, R: Object.fromEntries(N.map((n, i) => [n, Q[i].filter(r => !r.draft).map(r => ({ tag_name: r.tag_name, assets: r.assets.map(x => ({ name: x.name, download_count: x.download_count })) }))])) };
+    try { localStorage.setItem(K, JSON.stringify(D)); } catch (e) {}
+  } catch (e) { try { D = JSON.parse(localStorage.getItem(K)); } catch (x) {} avviso.textContent = D ? "Numeri dell'ultima volta: riprova fra un'ora." : "Riprova fra un'ora."; }
+  if (D) mostra(D); else document.getElementById("tutti").textContent = "–";
+})();
+</script>
+</body>
+</html>
