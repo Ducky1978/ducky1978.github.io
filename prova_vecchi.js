@@ -25,3 +25,4 @@ const MIS = `(()=>{const g=s=>{const e=document.querySelector(s);if(!e)return '-
   }
   await b.close(); process.exit(0);
 })();
+// giro 2: dopo le correzioni per i Safari vecchi
