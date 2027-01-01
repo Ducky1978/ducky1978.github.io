@@ -766,7 +766,7 @@ ul.news{margin:6px 0 0;padding-left:20px}ul.news li{margin:5px 0;line-height:1.3
 @keyframes fani{0%{transform:translate(0,0) scaleX(-1)}6%{transform:translate(8vw,-9px) scaleX(-1)}12%{transform:translate(16vw,0) scaleX(-1)}18%{transform:translate(24vw,-9px) scaleX(-1)}24%{transform:translate(32vw,0) scaleX(-1)}40%{transform:translate(32vw,0) scaleX(-1)}46%{transform:translate(42vw,-9px) scaleX(-1)}52%{transform:translate(52vw,0) scaleX(-1)}58%{transform:translate(64vw,-9px) scaleX(-1)}64%{transform:translate(76vw,0) scaleX(-1)}70%{transform:translate(90vw,-9px) scaleX(-1)}80%,100%{transform:translate(130vw,0) scaleX(-1)}}
 @keyframes fanir{0%{transform:translate(0,0)}8%{transform:translate(-12vw,-12px)}16%{transform:translate(-24vw,0)}24%{transform:translate(-36vw,-12px)}32%{transform:translate(-48vw,0)}50%{transform:translate(-48vw,0)}58%{transform:translate(-64vw,-12px)}66%{transform:translate(-80vw,0)}74%{transform:translate(-100vw,-12px)}84%,100%{transform:translate(-130vw,0)}}
 .res .gdel{float:right;margin:-2px -4px 0 8px;border:0;background:none;font-size:18px;color:#8a2c1c;padding:4px 8px}
-.grhd{height:150px;overflow:hidden;border-radius:6px;margin-bottom:12px;background:linear-gradient(#e9c88a,#8a5f38);display:flex;justify-content:center}.grhd img{height:520px;margin-top:-262px}
+.grhd{height:150px;overflow:hidden;border-radius:6px;margin-bottom:12px;background:linear-gradient(#e9c88a,#8a5f38);display:flex;justify-content:center}.grhd>img,.grhd>.ftree.grt{height:520px;margin-top:-262px}.grhd>.ftree.grt{position:relative;width:181.7px;flex:none}
 .fpw{position:absolute;left:5%;right:5%;top:8%;height:50%;perspective:760px;perspective-origin:50% 20%;z-index:50}
 .fpp{position:absolute;top:0;right:0;bottom:0;left:0;transform-origin:50% 100%;transform:rotateX(26deg);background:url(tex/paper.jpg) center/cover;border-radius:5px 5px 12px 12px/5px 5px 30px 30px;box-shadow:0 26px 30px -8px rgba(0,0,0,.65),inset 0 0 30px rgba(120,70,20,.35);padding:16px 20px;display:flex;flex-direction:column}
 .fpp .rub{flex:none}
@@ -925,7 +925,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const NATIVE=window.Android||null;
 const note=m=>{try{NATIVE&&NATIVE.note(String(m).slice(0,600))}catch(_){}};addEventListener('error',e=>note('JS: '+e.message+' @'+e.lineno+':'+e.colno));addEventListener('unhandledrejection',e=>note('JS promessa: '+(e.reason&&(e.reason.stack||e.reason.message)||e.reason)));const VERSION='1.78';
-const NEWS=['Si apre con Face ID o impronta','Parola Magica dimenticata? Si cambia col passpartout','Piccoli miglioramenti e correzioni'];
+const NEWS=['Si apre con Face ID o impronta','Piccoli miglioramenti e correzioni'];
 const IC={
  back:'<path d="M13 5l-7 7 7 7M6 12h13"/><path d="M19 9.5c1.2 1 1.2 4 0 5"/>',
  lens:'<circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="3.6" opacity=".5"/><path d="M14.5 14.5l2 2m0 0l4 4.2" stroke-width="2.4"/>',
@@ -995,45 +995,74 @@ async function openSealed(){for(const e of allE())if(e.hidden&&e.sealed){try{con
 function lockAll(){lock();if(modalClose)modalClose();const top=stack[stack.length-1];if(R.book&&R.book.locked&&stack.includes('reader')){stack.length=1;R.book=null;paint()}else if(top==='reader')renderBook();else paint()}
 function lock(){KEY=null;MK='';try{NATIVE&&NATIVE.mediaKey&&NATIVE.mediaKey('')}catch(_){}for(const e of allE())if(e.hidden){for(const p of e.photos||[])if(p.t&&URLS[p.id]){URL.revokeObjectURL(URLS[p.id]);delete URLS[p.id]}for(const id in e._pd||{}){if(URLS[id]){URL.revokeObjectURL(URLS[id]);delete URLS[id]}}for(const k of CONTENT)delete e[k];delete e._pd}}
 async function tryUnlock(pwd){const k=await deriveKey(pwd,unb64(S.settings.pwd.salt));try{if(await dec(k,S.settings.pwd.check)!=='DiarioDiVita')return false}catch(_){return false}KEY=k;await setMK(pwd,unb64(S.settings.pwd.salt));await openSealed();await riapriV();await sealLocked();return true}
-/* ---------- passpartout ---------- */
+/* ---------- cambio della Parola Magica ---------- */
 const PSP={"giri":600000,"salt":"WOokOE/XsmjkrutMMk65MA==","iv":"nICxIx5lukKjXPpY","pub":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApsI90g1NxgdbktLaTwK0SGqzcQ8spLQN29XcUL4Fb1SZphLkI1SVfJYiYWdRSfWFsnFFA9p39YXZ71BvwU02h8vQUL+VEkCPRpVfQllz7W3BupEMWKjPHnjaNShUKOUO0miho9a7q83g3550TO4cEbosq5iCHGM5lW3E1Y+ndOTvP2+j4+JKWV501VByGqJOyyaaDkTyH/DJq/9a1yS5Fy8TSS4Stzdyl93rv7MQwLD/yzy87y8dQSecrGVYyYW01+FSgTcZe9xE0zkronMMpz0BDDayvgc7Fvm0XqYF18EZSoCzmwyUaPAPDbyni/GQztYG7hVh4xZgPmQP8oGkgQIDAQAB","ct":"VPmI1R72UJXmERIRj1dTPrSwlpUNYN57coR1YB6PRSewonP69fy5L7Bw55b8B1GoaTh1e+9tUhVU9yD1q7yAuJn/NiwbfNrm6MaRhbqr20071bsIX9VEYgceZRgN3jtl9EtN9KCqQ9qH5IeqdiTpYZIic/75knjR+3WI/R6b4dtwIlVljMvLKvAFJyFpNda4Fo3MasQYP9LN04KiTfWY1BbCoJlkgjQ6jewZDnPEN+q57WjMv+Hr8ocQqDcciz1qiqomuJF78fEQgSiSDxXCnM9YE1hdRcgYqffr+MydumnHIk6JwyqG7d1nLA9DkujRIweNf79eXvXJj9AqhPq5/mOG0RD59s6AUdYHoxKo8yGrG3UScv+LghBpvuIfrBKgEwrPkLYTmE/SfzF37v/vjIKF9bAdt86j+auoWmhpEJTjmJdigW91aOfR1TgwpNWvYuiw+AbSfbVB5/4n79guIk2ryOxV/6X3wsl6aliBeMWt99nILVPbxhJF2y0mfCeWxSXkPNdENlLzTnNrjRqHQMqkxR9M0MZFQ+qLsybW3V80q1KzI5v7XurigyCag7rCp6eYjL4g223ZujEsvPTr6pncDPW2bsvFbnr+x0gk8CNG/WbShrDgQFp05cljPEEfGUmw6lsszLQLDwDNjOBTCAZLcWwAwVPr+CJGKKYe8jLr/06FqlSbET92N98NHaqdDSSkDaip5euaCmmRfpzicMykb9T8sXQH9mj3FvZJBdM1rnsQknL5ZmLCExifpegAeJKGUWxMQ/papY9PiVQNy4UUdh08XHh1bUZRlmBb1rWit9A/Fi9OmsWxy+NGusBE5hSlicr0SUScOwEk/7qrc2muMEkaAX4/Qd6LwJytzuSHF85yu98cXIbEkcNPfaCk3Nsx/eoTIs+13zR0vC1t9ch8Opz8YpAzcvueIuG77mRmdCHrfON6cxLyfq5gYVajGsiYSyrNhldnSvUwCNSVzzKocdsruf+uD950jpWTDsbu+h1bpAyFSK7fSjMtZZ+Smiz4KzDcjIWTdRmjUePDXqEaQsA7IG810+P5L+vIjXOR1n/A/jErI3uMWZDSV9LgiiFh8kM+SKjL7LstAI5dDyQpT1UTLQBbx04Be/m9DPwPIO6O4io623gFNs25+gwMAeAnoJeDGNwzUp4vlRszKnUxi+ONaFN+CETWbH/kio0YEK+5+aIA7AWeJ2WKWzGN5qERP+3LrAkvaZOPsK47ObbxWu38Zqb4Oc+IhM6Xa2VT7XSfXJWOGMr1Q/sCVsHTzGYzPz2D3cqZBIfOSsZLMWbzypICjcrfACvPqzpQFQWzLcGvEsejmdoTEu4z1yWkMnCjF+VjxHpYTPze/1HuhItwjrWf/5FUFumA5Xm3hsK35nfber0LJPuVfZFCKr1QodmsEE2RT7w8lr6uhMloeweFl6g1h41IlWDDpdrLvJpyIdBSdo4/XB0As6e2jLCpvFqiKesgXnX9H5GeTrtZi5afhCk61avVEGHjzzKuFhIp1n4OOx1fEII3CHS/vH30DLiTALXgq+GxCH2KJcJSo/xFb2ZW3NqDv4ecQ8Dqe1yq8O4zzoZ7oONi8m1Fhyx/nNYUUeWN0vsz6hyzAzUupc7V4WvvuAkmxatOImzLHWic"};
 async function scorta(p){try{const k=await crypto.subtle.importKey('spki',unb64(PSP.pub),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);return b64(await crypto.subtle.encrypt({name:'RSA-OAEP'},k,new TextEncoder().encode(p)))}catch(_){return ''}}
-async function conScorta(p){const w=S.settings.pwd;if(!w||w.p)return;const q=await scorta(p);if(q&&S.settings.pwd===w){w.p=q;await persist()}}
+async function conScorta(p){const w=S.settings.pwd;if(typeof p!=='string'||!w||w.p)return;const q=await scorta(p);if(q&&S.settings.pwd===w){w.p=q;await persist()}}
 async function chiaveP(v){try{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(v.trim().toLowerCase().replace(/[.\s]+$/,'')),'PBKDF2',false,['deriveKey']);
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb64(PSP.salt),iterations:PSP.giri,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
   return await crypto.subtle.importKey('pkcs8',await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(PSP.iv)},k,unb64(PSP.ct)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt'])}catch(_){return null}}
-async function passpartout(verify){const had=!!KEY;let k;
-  for(;;){const r=await ask({title:'Passpartout',fields:[{name:'a',type:'password',ph:'Passpartout'}],ok:'Continua'});if(!r)return null;k=await chiaveP(r.a||'');if(k)break;toast('Passpartout errato')}
-  const w=S.settings.pwd,prima=S.settings.pwdOld;
+async function cambiaParola(){if(KEY)return newPwd();const r=await padlockUI(false,'Cambia Parola Magica',false,true);wantReset=false;if(!r)return null;return r.k?cambiaCon(r.k):newPwd()}
+async function cambiaCon(k){const w=S.settings.pwd;
   if(!KEY){let p='';if(w.p)try{p=new TextDecoder().decode(await crypto.subtle.decrypt({name:'RSA-OAEP'},k,unb64(w.p)))}catch(_){}
     if(!(p&&await tryUnlock(p))){
       if(allE().some(e=>e.hidden&&e.sealed)&&!await ask({title:'Scegliere una Parola Magica nuova?',msg:'Le pagine già sotto chiave restano chiuse finché non scrivi quella vecchia.',ok:'Continua'}))return null;
-      S.settings.pwdOld=(prima||[]).concat({salt:w.salt,check:w.check});KEY=await deriveKey(b64(crypto.getRandomValues(new Uint8Array(32))),crypto.getRandomValues(new Uint8Array(16)))}}
-  const n=await newPwd();if(!n){if(prima)S.settings.pwdOld=prima;else delete S.settings.pwdOld;if(!had)lock();return null}
-  if(verify&&!had)lock();return n}
+      KEY=await deriveKey(b64(crypto.getRandomValues(new Uint8Array(32))),crypto.getRandomValues(new Uint8Array(16)))}}
+  const n=await newPwd();if(!n){lock();return null}
+  for(const o of (S.settings.pwdOld||[]).slice())if(o.p)try{if(await vecchiaP(new TextDecoder().decode(await crypto.subtle.decrypt({name:'RSA-OAEP'},k,unb64(o.p)))))await riapriV()}catch(_){}      // avanzi di un cambio interrotto
+  return n}
+/* una pagina passa alla parola nuova insieme ai suoi file e all'archivio, in un colpo solo: o tutto o niente. Cosi' pagina e file stanno sempre sotto la stessa parola */
+async function ripassa(e,o,da,daMK,nk){const recs=[];
+  for(const p of o.c.photos||[])if(p.t){const rec=await phGet(p.id);if(!rec||!rec.enc)continue;if(rec.nat){try{NATIVE.mediaRekey(p.id,daMK)}catch(_){}continue}
+    let b;try{b=await mediaBlob(rec,da)}catch(_){try{b=await mediaBlob(rec,nk)}catch(_){continue}}const iv=crypto.getRandomValues(new Uint8Array(12)),r={enc:1,iv,mime:b.type,ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},nk,await b.arrayBuffer())};
+    if(allE().some(x=>x!==e&&(x.photos||[]).some(q=>q.id===p.id)))p.id=uid()+'z'+recs.length;recs.push([p.id,r])}
+  const nuovo=await enc(nk,JSON.stringify({c:o.c,pd:o.pd||{}})),prima=e.sealed;e.sealed=nuovo;const testo=serialize();e.sealed=prima;
+  await new Promise((ok,no)=>{let tx;try{tx=db.transaction(['photos','kv'],'readwrite');tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>no(tx.error);const f=tx.objectStore('photos');for(const[i,r]of recs)f.put(r,i);tx.objectStore('kv').put(testo,'state')}catch(x){try{tx.abort()}catch(_){}no(x)}});
+  e.sealed=nuovo}
+async function ripassaBozza(da,nk){try{const r=await kvGet('draft');if(r&&r.enc)await kvSet('draft',{...r,enc:await enc(nk,await dec(da,r.enc))})}catch(_){}}
+function chiudiE(e){for(const p of e.photos||[])if(p.t&&URLS[p.id]){URL.revokeObjectURL(URLS[p.id]);delete URLS[p.id]}for(const id in e._pd||{})if(URLS[id]){URL.revokeObjectURL(URLS[id]);delete URLS[id]}for(const k of CONTENT)delete e[k];delete e._pd}
+/* la parola di prima si tiene da parte finche' c'e' una pagina chiusa con quella: se il cambio si interrompe a meta' non si perde niente */
+async function mettiParola(a){const vecchia=S.settings.pwd,po=S.settings.pwdOld,oldKey=KEY,oldMK=MK,salt=crypto.getRandomValues(new Uint8Array(16)),rimetti=()=>{if(po)S.settings.pwdOld=po;else delete S.settings.pwdOld};
+  busy('Un momento…');try{const lista=allE().filter(e=>e.hidden&&isOpen(e)).map(e=>{const c={};for(const k of CONTENT)c[k]=e[k];return[e,{c,pd:e._pd||{}}]});
+    const nk=await deriveKey(a,salt),np={salt:b64(salt),check:await enc(nk,'DiarioDiVita'),p:await scorta(a)};
+    S.settings.pwd=np;if(vecchia)S.settings.pwdOld=(po||[]).concat({salt:vecchia.salt,check:vecchia.check,p:vecchia.p||''});
+    try{await persist()}catch(_){S.settings.pwd=vecchia;rimetti();toast('Non sono riuscito a salvare');return false}
+    KEY=nk;await setMK(a,salt);await ripassaBozza(oldKey,nk);let male=false;
+    for(const[e,o]of lista)try{if(NATIVE&&KEY!==nk)throw 0;await ripassa(e,o,oldKey,oldMK,nk)}catch(_){male=true;chiudiE(e)}
+    if(!male&&!allE().some(e=>e.hidden&&e.sealed&&!lista.some(x=>x[0]===e)))rimetti();
+    try{await persist()}catch(_){}return true}finally{busy('')}}
 /* la parola di prima torna in mente: le pagine rimaste chiuse si riaprono con quella nuova */
 let VK=null;
-async function vecchiaP(p){for(const o of S.settings.pwdOld||[])try{const k=await deriveKey(p,unb64(o.salt));if(await dec(k,o.check)==='DiarioDiVita'){VK={k,mk:await mkOf(p,unb64(o.salt))};return true}}catch(_){}return false}
-async function riapriV(){const v=VK;VK=null;if(!v||!KEY)return;let n=0;
-  for(const e of allE())if(e.hidden&&e.sealed&&!isOpen(e)){let o;try{o=JSON.parse(await dec(v.k,e.sealed))}catch(_){continue}
-    Object.assign(e,o.c);e._pd=o.pd||{};for(const id in e._pd)if(!URLS[id])URLS[id]=dataToURL(e._pd[id]);await seal(e);n++;
-    for(const p of e.photos||[])if(p.t)try{const rec=await phGet(p.id);if(rec&&rec.nat){if(rec.enc)NATIVE.mediaRekey(p.id,v.mk)}else if(rec&&rec.enc){const b=await mediaBlob(rec,v.k);if(b)await mediaStore(p.id,b,true)}}catch(_){}}
-  if(n){await persist();toast('Le pagine di prima sono tornate')}}
+async function vecchiaP(p){const l=[];for(const o of S.settings.pwdOld||[])try{const k=await deriveKey(p,unb64(o.salt));if(await dec(k,o.check)==='DiarioDiVita')l.push({k,mk:await mkOf(p,unb64(o.salt))})}catch(_){}VK=l.length?l:null;return !!VK}
+async function riapriV(){const vv=VK,k=KEY;VK=null;if(!vv||!k)return 0;let n=0,male=false;
+  for(const v of vv)await ripassaBozza(v.k,k);
+  for(const e of allE()){if(KEY!==k)break;if(!e.hidden||!e.sealed||isOpen(e))continue;let o=null,v;for(v of vv)try{o=JSON.parse(await dec(v.k,e.sealed));break}catch(_){}
+    if(!o)continue;try{await ripassa(e,o,v.k,v.mk,k)}catch(_){male=true;continue}n++;
+    if(KEY===k){Object.assign(e,o.c);e._pd=o.pd||{};for(const id in e._pd)if(!URLS[id])URLS[id]=dataToURL(e._pd[id])}}
+  if(n)try{await persist()}catch(_){}if(n||male)toast(male?'Alcune pagine non si sono potute salvare':'Le pagine di prima sono tornate');return n}
+/* pagina ancora chiusa con la parola di prima: il sigillo chiede quella */
+async function apriPagina(){if(!KEY)return ensureKey();if(!(S.settings.pwdOld||[]).length||!allE().some(e=>e.hidden&&e.sealed&&!isOpen(e)))return true;
+  const r=await ask({title:'Parola Magica di prima',fields:[{name:'a',type:'password',ph:'Parola Magica'}],ok:'Apri'});if(!r)return false;
+  if(!await vecchiaP(r.a||'')){toast('Parola Magica errata');return false}await riapriV();return true}
+/* copia di sicurezza con pagine chiuse con una parola di prima: arrivano chiuse, coi loro file */
+async function portaVecchie(d,nat,oldKey){const q=S.settings.pwdOld||[];S.settings.pwdOld=q.concat((d.state.settings.pwdOld||[]).filter(x=>!q.some(y=>y.salt===x.salt)));
+  for(const k in d.photos){const v=recFrom(d.photos[k]);if(!v||!v.enc||await phGet(k))continue;if(v.nat){if(nat&&NATIVE.importMedia(k,k))await phSet(k,v);continue}
+    try{await mediaBlob(v,oldKey);continue}catch(_){}await phSet(k,v)}}
 /* ---------- Face ID e impronta ---------- */
 const BIO={_ok:false,_ac:null,bioAvailable(){return this._ok},bioHas(){try{return !!localStorage.getItem('diario_bio')}catch(_){return false}},bioClear(){try{localStorage.removeItem('diario_bio')}catch(_){}},
  stop(){if(this._ac)try{this._ac.abort()}catch(_){}this._ac=null},
- entro(p){return Promise.race([p,new Promise((_,n)=>setTimeout(()=>{this.stop();n(0)},60000))])},
+ entro(ac,p){let t;return Promise.race([p,new Promise((_,n)=>{ac.signal.addEventListener('abort',()=>n(0));t=setTimeout(()=>ac.abort(),60000)})]).finally(()=>clearTimeout(t))},
  async chiave(s){return crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',s),{name:'AES-GCM'},false,['encrypt','decrypt'])},
- async bioEnroll(pwd){let ok=false;try{this.stop();this._ac=new AbortController();const s=crypto.getRandomValues(new Uint8Array(32));
-   const c=await this.entro(navigator.credentials.create({signal:this._ac.signal,publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Diario di Vita'},user:{id:s,name:'Diario di Vita',displayName:'Diario di Vita'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],timeout:60000,attestation:'none',authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'}}}));
-   localStorage.setItem('diario_bio',JSON.stringify({id:b64(c.rawId),...await enc(await this.chiave(s),pwd)}));ok=true}catch(_){}window.onBioEnroll(ok)},
+ async bioEnroll(pwd){let ok=false;try{this.stop();const a=this._ac=new AbortController(),s=crypto.getRandomValues(new Uint8Array(32));
+   const c=await this.entro(a,navigator.credentials.create({signal:a.signal,publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Diario di Vita'},user:{id:s,name:'Diario di Vita',displayName:'Diario di Vita'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],timeout:60000,attestation:'none',authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',requireResidentKey:true,userVerification:'required'}}}));
+   localStorage.setItem('diario_bio',JSON.stringify({id:b64(c.rawId),...await enc(await this.chiave(s),pwd)}));ok=true}catch(_){}return ok},
  async bioUnlock(){let p=null;try{this.stop();const a=this._ac=new AbortController(),o=JSON.parse(localStorage.getItem('diario_bio'));
-   const c=await this.entro(navigator.credentials.get({signal:a.signal,publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),timeout:60000,userVerification:'required',allowCredentials:[{type:'public-key',id:unb64(o.id),transports:['internal']}]}}));
-   p=await dec(await this.chiave(new Uint8Array(c.response.userHandle)),o)}catch(_){}window.onBioSecret(p)}};
+   const c=await this.entro(a,navigator.credentials.get({signal:a.signal,publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),timeout:60000,userVerification:'required',allowCredentials:[{type:'public-key',id:unb64(o.id),transports:['internal']}]}}));
+   p=await dec(await this.chiave(new Uint8Array(c.response.userHandle)),o)}catch(_){}return p}};
 try{PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{BIO._ok=v}).catch(()=>{})}catch(_){}
 let bioWait=null;window.onBioSecret=s=>{if(bioWait){const f=bioWait;bioWait=null;f(s)}};window.onBioEnroll=ok=>{if(bioWait){const f=bioWait;bioWait=null;f(ok)}};
 const bioOK=()=>{try{return BIO.bioAvailable()}catch(_){return false}}, bioHas=()=>{try{return BIO.bioHas()}catch(_){return false}};
-const bioCall=(fn,arg)=>new Promise(r=>{if(bioWait)bioWait(null);bioWait=r;try{arg===undefined?BIO[fn]():BIO[fn](arg)}catch(_){bioWait=null;r(null)}});
+const bioCall=(fn,arg)=>BIO[fn](arg);
 async function offerBio(pwd,force){if(!bioOK()||bioHas()||(!force&&S.settings.bioAsked))return;S.settings.bioAsked=true;await persist();
   if(!force&&!await ask({title:'Aprire con Face ID o impronta?',ok:'Sì',cancel:'No, grazie'}))return;
   toast(await bioCall('bioEnroll',pwd)?'Attivato':'Non attivato')}
@@ -1056,8 +1085,8 @@ const PLK=`<svg class="plk" viewBox="0 0 160 200"><defs>
 const PLKS=`<svg viewBox="0 0 34 42"><path d="M9 20V13a8 8 0 0 1 16 0v7" fill="none" stroke="#e9c871" stroke-width="3.4"/><rect x="3" y="18" width="28" height="22" rx="5" fill="#d9b455" stroke="#3a2208"/><path d="M17 35c-6-4.500-7-8-4.500-10 2-1.500 4 0 4.500 1.500.5-1.500 2.500-3 4.500-1.500 2.500 2 1.500 5.500-4.500 10z" fill="#2a1408"/></svg>`.replace(/\.500/g,'.5');
 async function checkPwd(pwd){try{return await dec(await deriveKey(pwd,unb64(S.settings.pwd.salt)),S.settings.pwd.check)==='DiarioDiVita'}catch(_){return false}}
 async function authFresh(title){if(!S.settings.pwd)return createPwd(title);return !!(await padlockUI(false,title,true))}
-function padlockUI(create,title,verify){const tryIt=p=>verify?checkPwd(p):tryUnlock(p);return new Promise(res=>{const el=$('#lockscr');
-  el.innerHTML=`<div class="lkw"><h2>${esc(title||'Sotto chiave')}</h2>${PLK}<p class="lm">${create?'Scegli la Parola Magica. Se la dimentichi, si cambia col passpartout.':''}</p><input type="password" id="lk1" placeholder="Parola Magica" autocomplete="off" autocapitalize="off" spellcheck="false">${create?'<input type="password" id="lk2" placeholder="Ripetila" autocomplete="off" autocapitalize="off" spellcheck="false">':''}<div class="row2"><button class="btn ghost" id="lkX">Lascia chiuso</button>${!create&&bioHas()?'<button class="btn" id="lkB">Face ID o impronta</button>':''}<button class="btn" id="lkOk">${create?'Chiudi a chiave':'Apri'}</button></div>${!create?'<button class="lnk" id="lkR">Parola Magica dimenticata?</button>':''}</div>`;
+function padlockUI(create,title,verify,cambio){const tryIt=p=>verify?checkPwd(p):tryUnlock(p);return new Promise(res=>{const el=$('#lockscr');
+  el.innerHTML=`<div class="lkw"><h2>${esc(title||'Sotto chiave')}</h2>${PLK}<p class="lm">${create?'Scegli la Parola Magica.':''}</p><input type="password" id="lk1" placeholder="Parola Magica" autocomplete="off" autocapitalize="off" spellcheck="false">${create?'<input type="password" id="lk2" placeholder="Ripetila" autocomplete="off" autocapitalize="off" spellcheck="false">':''}<div class="row2"><button class="btn ghost" id="lkX">Lascia chiuso</button>${!create&&bioHas()?'<button class="btn" id="lkB">Face ID o impronta</button>':''}<button class="btn" id="lkOk">${create?'Chiudi a chiave':'Apri'}</button></div>${!create&&!verify&&bioHas()?'<button class="lnk" id="lkR">Parola Magica dimenticata?</button>':''}</div>`;
   el.hidden=false;let busy=false,chiuso=false;
   const done=v=>{chiuso=true;BIO.stop();el.hidden=true;el.innerHTML='';modalClose=null;res(v)};modalClose=()=>done(null);
   const win=pwd=>{busy=true;conScorta(pwd).catch(()=>{});const k=$('.plk',el);if(k)k.classList.add('open');$('.lm',el).textContent='';setTimeout(()=>done(pwd),900)};
@@ -1065,17 +1094,15 @@ function padlockUI(create,title,verify){const tryIt=p=>verify?checkPwd(p):tryUnl
   const submit=async()=>{if(busy)return;const a=$('#lk1',el).value;
     if(create){if(a.length<4)return no('Almeno 4 caratteri.');if(a!==$('#lk2',el).value)return no('Le due Parole Magiche non coincidono.');busy=true;
       const salt=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(a,salt);await setMK(a,salt);S.settings.pwd={salt:b64(salt),check:await enc(KEY,'DiarioDiVita'),p:await scorta(a)};await persist();await sealLocked();win(a)}
-    else{busy=true;if(await tryIt(a))win(a);else{const v=await vecchiaP(a);busy=false;no(v?'Questa è quella vecchia: ora scrivi la nuova.':'Parola Magica errata.');if(v)$('#lk1',el).value=''}}};
+    else{busy=true;if(await tryIt(a)){wantReset=false;win(a)}else{const k=cambio&&await chiaveP(a);if(k)return win({k});const v=await vecchiaP(a);busy=false;no(v?'Questa è quella vecchia: ora scrivi la nuova.':'Parola Magica errata.');if(v)$('#lk1',el).value=''}}};
   const bio=async()=>{if(busy)return;const s=await bioCall('bioUnlock');if(busy||chiuso||!s)return;busy=true;if(await tryIt(s))win(s);else busy=false};
-  $('#lkOk',el).onclick=submit;$('#lkX',el).onclick=()=>{if(!busy)done(null)};const fb=$('#lkB',el);if(fb)fb.onclick=bio;const fr=$('#lkR',el);if(fr)fr.onclick=async()=>{if(busy)return;if(NATIVE&&!verify&&bioHas()){wantReset=true;await bio();if(KEY)return;wantReset=false}chiuso=true;BIO.stop();el.hidden=true;el.innerHTML='';modalClose=null;res(await passpartout(verify))};
+  $('#lkOk',el).onclick=submit;$('#lkX',el).onclick=()=>{if(!busy)done(null)};const fb=$('#lkB',el);if(fb)fb.onclick=()=>{wantReset=false;bio()};const fr=$('#lkR',el);if(fr)fr.onclick=async()=>{wantReset=true;await bio();if(!KEY)wantReset=false};
   el.onkeydown=e=>{if(e.key==='Enter')submit()};const nato=performance.now();el.onclick=e=>{if(e.target===el&&!busy&&performance.now()-nato>600)done(null)};
   if(!create&&bioHas())bio()})}
 async function newPwd(){if(!KEY)return false;
   for(;;){const r=await ask({title:'Nuova Parola Magica',fields:[{name:'a',type:'password',ph:'Nuova Parola Magica'},{name:'b',type:'password',ph:'Ripetila'}],ok:'Cambia'});if(!r)return false;
     if(r.a.length<4){toast('Almeno 4 caratteri');continue}if(r.a!==r.b){toast('Le due Parole Magiche non coincidono');continue}
-    const oldKey=KEY,oldMK=MK,salt=crypto.getRandomValues(new Uint8Array(16));KEY=await deriveKey(r.a,salt);await setMK(r.a,salt);S.settings.pwd={salt:b64(salt),check:await enc(KEY,'DiarioDiVita'),p:await scorta(r.a)};
-    for(const e of allE())if(e.hidden&&isOpen(e)){await seal(e);for(const p of e.photos||[])if(p.t){const rec=await phGet(p.id);if(rec&&rec.nat){if(rec.enc)try{NATIVE.mediaRekey(p.id,oldMK)}catch(_){}}else if(rec&&rec.enc){const b=await mediaBlob(rec,oldKey);if(b)await mediaStore(p.id,b,true)}}}
-    const had=bioHas();try{BIO.bioClear()}catch(_){}await persist();toast('Parola Magica cambiata');if(had)await offerBio(r.a,true);return r.a}}
+    if(!await mettiParola(r.a))return false;const had=bioHas();try{BIO.bioClear()}catch(_){}toast('Parola Magica cambiata');if(had)await offerBio(r.a,true);return r.a}}
 let wantReset=false;
 async function createPwd(title){const p=await padlockUI(true,title);if(!p)return false;await offerBio(p);return true}
 async function ensureKey(title){if(KEY)return true;if(!S.settings.pwd)return createPwd(title);wantReset=false;const p=await padlockUI(false,title);if(!p)return false;if(wantReset){wantReset=false;await newPwd()}else await offerBio(p);return true}
@@ -1313,7 +1340,7 @@ function hereEntries(){const f=$('#leafA .flow');if(!f||!R.book)return[];const f
 function mark(){if(!R.hist)R.hist=[];if(R.hist[R.hist.length-1]!==R.page)R.hist.push(R.page);if(R.hist.length>300)R.hist.shift()}
 async function penHere(){const es=hereEntries();if(!es.length)return openEditor(null);let e=es[0];
   if(es.length>1){const a=await sheet('Quale pagina modificare?',es.map(x=>({label:shortDate(x.date)+' · '+(isOpen(x)?entryTitle(x):'pagina sigillata'),act:x.id})));if(!a)return;e=es.find(x=>x.id===a)}
-  if(!isOpen(e)){if(!await ensureKey())return;await renderBook('e'+e.id);e=S.entries.find(x=>x.id===e.id);if(!e||!isOpen(e))return}
+  if(!isOpen(e)){if(!await apriPagina())return;await renderBook('e'+e.id);e=S.entries.find(x=>x.id===e.id);if(!e||!isOpen(e))return}
   return openEditor(e)}
 function goHome(){stack.length=0;stack.push('shelf');paint()}
 async function tearHere(){const es=hereEntries();if(!es.length)return toast('Su questa pagina non c’è un ricordo');let e=es[0];
@@ -1360,7 +1387,7 @@ $('#stage').addEventListener('click',async ev=>{if(swiped){swiped=false;return}i
   const nb=ev.target.closest('#navb');if(nb&&nb.dataset.go==='x'){R.sec=0;R.page=0;R.hist=[];return renderBook('index')}
   if(nb){mark();return jump(nb.dataset.go==='l'?POS[R.book.id]:pageOf('index'))}
   const g=ev.target.closest('[data-goto]');if(g){mark();return jump(pageOf(g.dataset.goto))}
-  const art=ev.target.closest('article');if(art&&art.classList.contains('sealed')){if(await ensureKey())renderBook('e'+art.dataset.id);return}
+  const art=ev.target.closest('article');if(art&&art.classList.contains('sealed')){if(await apriPagina())renderBook('e'+art.dataset.id);return}
   const r=$('#stage').getBoundingClientRect(),x=(ev.clientX-r.left)/r.width;if(x<.22)return flip(-1);if(x>.78)return flip(1);
   if(art)entryMenu(art.dataset.id)});
 $('#rSearch').onclick=()=>go('search');
@@ -1633,7 +1660,7 @@ const grMore=async g=>{const c=await bndCat(),have=new Set(S.books.filter(b=>b.g
 const grRows=(l,q)=>{q=(q||'').trim();const r=l.map(x=>({...x,s:q?fuzzyScore(q,x.t+' '+x.a):1})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s||a.t.localeCompare(b.t,'it'));
   return r.length?r.map(x=>`<a class="res dl" data-gk="${x.k}"><small>${esc(x.a)} · gratis da ${esc(x.src)}</small><b>${esc(x.t)}</b><span class="dlb">Porta sullo scaffale</span></a>`).join(''):'<p class="empty">Nessun titolo trovato.</p>'};
 async function drawGrove(){const g=GROVES.find(x=>x.k===FO.grove)||GROVES[0];$('#grTitle').textContent=g.n;const mine=S.books.filter(b=>b.grove===g.k).sort((a,b)=>a.title.localeCompare(b.title,'it'));
-  let h=`<div class="grhd"><img src="${treeSrc(g,'autunno')}" alt=""></div><div class="panel"><label>Sullo scaffale</label>${mine.length?mine.map(b=>`<a class="res" data-gb="${b.id}"><small>${esc(b.sub||'')}</small><b>${esc(b.title)}</b>${g.own?`<button class="gdel" data-gdel="${b.id}" aria-label="Elimina">✕</button>`:''}</a>`).join(''):`<p class="empty">${g.pdf?'Nessun copione.':'Nessun racconto.'}</p>`}</div>`;
+  let h=`<div class="grhd">${g.k==='recite'?`<div class="ftree grt"><div class="frec"><img class="rf" src="bosco/recite-fondo.webp" alt=""><img class="rm" src="bosco/recite-mezzo.webp" alt=""><img class="rd" src="bosco/recite-davanti.webp" alt=""></div><img src="${treeSrc(g,'autunno')}" alt=""></div>`:`<img src="${treeSrc(g,'autunno')}" alt="">`}</div><div class="panel"><label>Sullo scaffale</label>${mine.length?mine.map(b=>`<a class="res" data-gb="${b.id}"><small>${esc(b.sub||'')}</small><b>${esc(b.title)}</b>${g.own?`<button class="gdel" data-gdel="${b.id}" aria-label="Elimina">✕</button>`:''}</a>`).join(''):`<p class="empty">${g.pdf?'Nessun copione.':'Nessun racconto.'}</p>`}</div>`;
   /* ★ Giacomo: sull'Albero delle recite e sugli alberi aggiunti si importano PDF e si scrive un libro nuovo, come sullo scaffale principale ma senza Registro */
   h+=`<button class="btn wide" id="grPdf">＋  ${g.pdf?'Aggiungi un copione (PDF)':'Aggiungi un libro in PDF'}</button>`;   // su tutti gli alberi (Giacomo)
   if(g.pdf||g.own)h+=`<button class="btn wide" id="grNew">✒  Scrivi un libro nuovo</button>`;
@@ -1982,7 +2009,7 @@ function runSearch(){const q=norm(SF.q).trim();
   $('#results').innerHTML=(res.length?res.map(e=>`<a class="res" data-e="${e.id}"><small>${shortDate(e.date)} · ${esc((bookOf(e.bookId)||{}).title||'')}${e.mood?' · '+MOODS[e.mood][1]:''}</small><b>${esc(entryTitle(e))}</b><span>${snip(e)}</span></a>`).join(''):`<p class="empty">Nessun ricordo trovato.</p>`)+(locked?`<p class="empty">${locked} ${locked===1?'pagina sotto chiave resta nascosta':'pagine sotto chiave restano nascoste'}. <a data-unlock style="text-decoration:underline">Apri con la Parola Magica</a></p>`:'')}
 $('#searchBody').addEventListener('click',async ev=>{const c=ev.target.closest('.chip');if(c){const k=c.parentNode.id==='sMood'?'mood':'book';SF[k]=SF[k]===c.dataset.v?'':c.dataset.v;return drawSearch()}
   if(ev.target.closest('#sRand'))return randomMemory();
-  if(ev.target.closest('[data-unlock]')){if(await ensureKey())drawSearch();return}
+  if(ev.target.closest('[data-unlock]')){if(await apriPagina())drawSearch();return}
   const r=ev.target.closest('[data-e]');if(r)openEntry(r.dataset.e)});
 
 /* ---------- impostazioni ---------- */
@@ -2000,7 +2027,7 @@ $('#settingsBody').addEventListener('click',async ev=>{const id=ev.target.id;
   if(id==='nTest'){if(!NATIVE)return toast('Funziona nell’app installata');NATIVE.askNotifPermission();syncNative();if(!NATIVE.testNotification())toast('Serve almeno un bel ricordo non sigillato')}
   if(id==='pNew'){if(await createPwd())drawSettings()}
   if(id==='pLock'){lockAll();toast('Tutto richiuso a chiave')}
-  if(id==='pChange'){if(!await ensureKey())return;await newPwd();drawSettings()}
+  if(id==='pChange'){await cambiaParola();drawSettings()}
   if(id==='bOn'){if(!S.settings.pwd){if(await createPwd())drawSettings();return}const r=await ask({title:'Attiva Face ID o impronta',fields:[{name:'a',type:'password',ph:'Parola Magica'}],ok:'Continua'});if(!r)return;if(!await tryUnlock(r.a))return toast('Parola Magica errata');await offerBio(r.a,true);drawSettings()}
   if(id==='bOff'){const r=await ask({title:'Disattiva Face ID o impronta',fields:[{name:'a',type:'password',ph:'Parola Magica'}],ok:'Disattiva'});if(!r)return;
     let ok=false;try{ok=await dec(await deriveKey(r.a,unb64(S.settings.pwd.salt)),S.settings.pwd.check)==='DiarioDiVita'}catch(_){}
@@ -2052,8 +2079,8 @@ async function backupMerge(d,nat){const st=d.state,ents=st.entries||[],sealed=en
   for(const b of st.books){if(b.main==='segreti'){const loc=S.books.find(y=>y.main==='segreti');for(const c of b.chapters||[]){const m=loc.chapters.find(y=>norm(y.title)===norm(c.title));if(m)cm[c.id]=m.id;else{const id=uid()+'cs'+loc.chapters.length;loc.chapters.push({...c,id});cm[c.id]=id}}bm[b.id]=loc;continue}
     const x={...b,id:uid()+'b'+nb,chapters:(b.chapters||[]).map((c,i)=>{const id=uid()+'c'+nb+i;cm[c.id]=id;return{...c,id}})};
     if(!x.chapters.length)x.chapters=[{id:uid()+'c'+nb,title:'Anno '+new Date().getFullYear()}];delete x.look;delete x.main;x.title=volTitle(b.title);bm[b.id]=x;if(b.ext){const tx=(d.ext||{})[b.id]||[];await kvSet('x:'+x.id,tx);EXT[x.id]=tx}S.books.push(x);giveLook(x);nb++}
-  let ei=0;for(const e of ents){const bk=bm[e.bookId];if(!bk)continue;let ne,pdata={};
-    if(e.hidden){if(!oldKey){skip++;continue}try{const o=JSON.parse(await dec(oldKey,e.sealed));ne={created:e.created,date:e.date,time:e.time,priv:e.priv===undefined?true:!!e.priv,...o.c};pdata=o.pd||{}}catch(_){skip++;continue}}
+  let ei=0,porta=false;for(const e of ents){const bk=bm[e.bookId];if(!bk)continue;let ne,pdata={};
+    if(e.hidden){if(!oldKey){skip++;continue}try{const o=JSON.parse(await dec(oldKey,e.sealed));ne={created:e.created,date:e.date,time:e.time,priv:e.priv===undefined?true:!!e.priv,...o.c};pdata=o.pd||{}}catch(_){if((st.settings.pwdOld||[]).length){if(!porta){porta=true;await portaVecchie(d,nat,oldKey)}if(!allE().some(x=>x.sealed&&x.sealed.ct===e.sealed.ct))S.entries.push({id:uid()+'v'+(ei++),bookId:bk.id,chapterId:cm[e.chapterId]||bk.chapters[bk.chapters.length-1].id,date:e.date,time:e.time,created:e.created,hidden:true,priv:!!e.priv,nt:!!e.nt,sealed:e.sealed});continue}skip++;continue}}
     else{ne={...e};delete ne._pd;delete ne.sealed}
     ne.id=uid()+'e'+(ei++);ne.bookId=bk.id;ne.chapterId=cm[e.chapterId]||bk.chapters[bk.chapters.length-1].id;ne.hidden=false;ne.notes=ne.notes||[];
     const fresh={},keep=[];let pi=0;
