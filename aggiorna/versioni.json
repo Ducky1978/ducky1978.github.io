@@ -29,6 +29,12 @@
   "apk": "PiantaLaPianta.apk",
   "icona": "piantalapianta.webp"
  },
+ "it.ducky.tiroallapapera": {
+  "nome": "Tiro alla Papera",
+  "v": "1.0",
+  "apk": "Tiro-alla-Papera.apk",
+  "icona": "tiroallapapera.webp"
+ },
  "it.ducky.tris": {
   "nome": "100Tris",
   "v": "1.5",
