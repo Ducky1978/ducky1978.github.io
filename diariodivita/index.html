@@ -1,13 +1,4 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Diario di Vita</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icona_180.png"><link rel="icon" href="icona_192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Diario di Vita"><meta name="theme-color" content="#3B2412">
-<style>html, body { margin: 0; height: 100%; background: #3B2412; } body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; color: #F6E7CC; font: bold 24px Georgia, serif; } img { width: 180px; border-radius: 36px; animation: g 1.6s ease-in-out infinite alternate; } @keyframes g { to { transform: scale(1.08); } } .fermo img { animation: none; } a { color: #3B2412; background: #F6AE3C; padding: 18px 34px; border-radius: 16px; text-decoration: none; } a + a { background: none; color: #F6E7CC; padding: 6px; }</style></head>
-<body><img src="icona_192.png" alt=""><div id="d">Sto preparando il gioco…</div>
-<script>
-const ko = t => { document.body.className = "fermo"; document.getElementById("d").textContent = t; };
-const U = navigator.userAgent, IOS = /iPad|iPhone/.test(U) || /Mac/.test(U) && navigator.maxTouchPoints > 1, ALTRO = IOS && (!!navigator.brave || /CriOS|FxiOS|EdgiOS|OPT\/|DuckDuckGo/.test(U)), SW = "serviceWorker" in navigator;
-function prepara() { document.body.className = ""; document.getElementById("d").textContent = "Sto preparando il gioco…"; 
-  navigator.serviceWorker.register("sw.js").then(r => { const s = r.installing; if (s) s.addEventListener("statechange", () => { if (s.state === "redundant") ko("Controlla internet e riprova"); }); return navigator.serviceWorker.ready; }).then(() => location.reload()).catch(() => ko("Controlla internet e riprova"));
-}
-if (SW && !ALTRO) prepara(); else { ko(""); const d = document.getElementById("d"), s = Object.assign(document.createElement("a"), { textContent: "Apri in Safari", href: "x-safari-" + location.href.split(/[?#]/)[0] }); if (!IOS) ko("Questo browser non va bene"); else { d.after(s); if (SW) { const q = Object.assign(document.createElement("a"), { textContent: "Gioca qui", href: "#", onclick: e => { e.preventDefault(); s.remove(); q.remove(); prepara(); } }); s.after(q); } } }
-</script></body></html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Diario di Vita</title><meta http-equiv="refresh" content="0;url=/diario/">
+<style>body { background: #3B2412; } a { color: #F6AE3C; font: bold 26px Georgia, serif; display: block; margin: 30vh auto; text-align: center; }</style></head>
+<body><a href="/diario/">Apri il Diario di Vita</a><script>location.replace("/diario/")</script></body></html>
