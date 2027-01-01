@@ -1,0 +1,22 @@
+WebKit 14.2
+sa fare {"ar":true,"inset":true,"cq":false,"has":false,"clip":false,"gap":true,"dvh":false}
+sdraiato si apre true
+sdraiato {"w":1080,"h":810,"#shelf":"0,0,1080,810","#shelfBody":"0,0,1080,810",".h-top":"0,0,605,561","#bk":"605,0,475,810",".h-bottom":"0,561,605,249","#bk .hrow":"605,0,475,245","#cnd":"961,54,76,172","#bk .spine":"645,25,51,194","#sec":"-","#sec .spg":"-","#lkOk":"459,610,162,45",".ftree":"-"}
+sdraiato chiuso a chiave true
+sdraiato {"w":1080,"h":810,"#shelf":"0,0,1080,810","#shelfBody":"0,0,1080,810",".h-top":"0,0,605,561","#bk":"605,0,475,810",".h-bottom":"0,561,605,249","#bk .hrow":"605,0,475,245","#cnd":"961,54,76,172","#bk .spine":"645,25,51,194","#sec":"-","#sec .spg":"-","#lkOk":"-",".ftree":"-"}
+sdraiato lucchetto true
+sdraiato candela pronta true
+sdraiato sportello true
+sdraiato bosco true
+sdraiato {"w":1080,"h":810,"#shelf":"0,0,0,0","#shelfBody":"0,0,0,0",".h-top":"0,0,0,0","#bk":"0,0,0,0",".h-bottom":"0,0,0,0","#bk .hrow":"0,0,0,0","#cnd":"0,0,0,0","#bk .spine":"0,0,0,0","#sec":"-","#sec .spg":"-","#lkOk":"-",".ftree":"413,-67,255,729"}
+sdraiato errori ["c Failed to load resource: the server responded with a status of 404 (Not Found)"]
+piedi si apre true
+piedi {"w":810,"h":1080,"#shelf":"0,0,810,1080","#shelfBody":"0,0,810,1080",".h-top":"92,0,626,514","#bk":"92,514,626,340",".h-bottom":"92,854,626,226","#bk .hrow":"92,514,626,323","#cnd":"562,585,100,226","#bk .spine":"144,548,68,255","#sec":"-","#sec .spg":"-","#lkOk":"324,745,162,45",".ftree":"-"}
+piedi chiuso a chiave true
+piedi {"w":810,"h":1080,"#shelf":"0,0,810,1080","#shelfBody":"0,0,810,1080",".h-top":"92,0,626,514","#bk":"92,514,626,340",".h-bottom":"92,854,626,226","#bk .hrow":"92,514,626,323","#cnd":"562,585,100,226","#bk .spine":"144,548,68,255","#sec":"-","#sec .spg":"-","#lkOk":"-",".ftree":"-"}
+piedi lucchetto true
+piedi candela pronta true
+piedi sportello true
+piedi bosco true
+piedi {"w":810,"h":1080,"#shelf":"0,0,0,0","#shelfBody":"0,0,0,0",".h-top":"0,0,0,0","#bk":"0,0,0,0",".h-bottom":"0,0,0,0","#bk .hrow":"0,0,0,0","#cnd":"0,0,0,0","#bk .spine":"0,0,0,0","#sec":"-","#sec .spg":"-","#lkOk":"-",".ftree":"235,-90,340,972"}
+piedi errori ["c Failed to load resource: the server responded with a status of 404 (Not Found)"]
