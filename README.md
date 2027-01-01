@@ -1,1 +1,0 @@
-# ducky1978.github.io

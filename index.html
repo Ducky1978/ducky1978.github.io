@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I giochi di Ducky</title>
+<meta name="description" content="Tutti i giochi di Ducky, per computer, Android, iPhone e iPad.">
+<link rel="icon" href="icona.png"><link rel="apple-touch-icon" href="icona.png"><meta name="theme-color" content="#123A28">
+<style>
+:root { --panno: #17472F; --panno2: #0F3221; --legno: #6B3A1E; --legno2: #4A2612; --oro: #E4B95B; --carta: #FBF1DC; --scritta: #3A2112; }
+* { box-sizing: border-box; }
+html { background: var(--panno2); scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; color: var(--scritta); font: 18px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; background: radial-gradient(120% 70vh at 50% 0, #236242, var(--panno) 55%, var(--panno2)); }
+header { text-align: center; color: #FFF3D6; padding: max(26px, env(safe-area-inset-top)) 16px 8px; }
+header img { height: 140px; width: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+h1, h2, h3 { font-family: "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(34px, 7vw, 54px); margin-top: 12px; color: var(--oro); text-shadow: 0 2px 0 #3A2112, 0 4px 14px rgba(0,0,0,.4); }
+h2 { color: var(--oro); font-size: 28px; margin: 34px 4px 14px; }
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+nav { position: sticky; top: 0; z-index: 2; padding: 12px 0; display: flex; justify-content: center; }
+nav div { display: flex; gap: 6px; padding: 6px; border-radius: 18px; background: linear-gradient(var(--legno), var(--legno2)); box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,160,.3); }
+nav button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 13px; background: none; color: #F4DFBB; font-family: inherit; font-size: 18px; font-weight: bold; line-height: 1.1; cursor: pointer; }
+nav button[aria-pressed=true] { background: var(--oro); color: var(--scritta); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+li { display: grid; grid-template: "i t" 1fr "b b" auto / 96px 1fr; gap: 14px; padding: 16px; border-radius: 20px; background: var(--carta); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+li img { grid-area: i; width: 96px; height: 96px; border-radius: 20px; object-fit: contain; }
+li div { grid-area: t; align-self: center; } h3 { font-size: 23px; } p { margin: 5px 0 0; }
+.per { grid-area: b; display: none; }
+body.pc .pc, body.android .android, body.ios .ios { display: flex; }
+.per { min-height: 52px; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; font-weight: bold; font-size: 20px; text-decoration: none; }
+a.per { background: #2B7A4B; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); } a.per:hover { background: #329159; } a.per:active { box-shadow: none; transform: translateY(2px); }
+a.per small { font-size: 15px; font-weight: normal; }
+.no { background: #EBDCC0; color: #6A4C35; font-size: 17px; font-weight: normal; }
+:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
+@media (max-width: 480px) { nav button { padding: 0 13px; font-size: 16px; } main { padding: 0 12px 40px; } li { grid-template-columns: 80px 1fr; padding: 14px; } li img { width: 80px; height: 80px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body class="pc">
+<header><img src="papera_blu.webp" alt=""><h1>I giochi di Ducky</h1></header>
+<main>
+<nav><div role="group" aria-label="Il tuo dispositivo"><button data-d="pc">Computer</button><button data-d="android">Android</button><button data-d="ios">iPhone e iPad</button></div></nav>
+<ul>
+<li class="ha-pc ha-android ha-ios"><img src="icone/ninjatris.webp" alt="" width="96" height="96"><div><h3>NinjaTris</h3><p>Il tris dei ninja: lancia le stelle e conquista le cinture. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/NinjaTris.exe">Scarica<small>22 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/NinjaTris.apk">Scarica<small>15 MB</small></a><a class="per ios" href="NinjaTris/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/latomboladiducky.webp" alt="" width="96" height="96"><div><h3>La Tombola di Ducky</h3><p>La tombola di Natale, col cestello che gira e tante frasi divertenti.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/La.Tombola.di.Moricone.exe">Scarica<small>78 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/La.Tombola.di.Moricone.apk">Scarica<small>61 MB</small></a><a class="per ios" href="tombola/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/ilgiocodellapapera.webp" alt="" width="96" height="96"><div><h3>Il Gioco della Papera</h3><p>Tira i dadi e arriva per primo al 90. Fino a 12 giocatori.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Il-Gioco-della-Papera.exe">Scarica<small>88 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Il-Gioco-della-Papera.apk">Scarica<small>17 MB</small></a><a class="per ios" href="papera/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/piantalapianta.webp" alt="" width="96" height="96"><div><h3>PiantaLaPianta</h3><p>Orto, frutteto e piante di casa: cosa fare, giorno per giorno.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PiantaLaPianta-PC.html">Scarica<small>2,5 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PiantaLaPianta.apk">Scarica<small>0,7 MB</small></a><a class="per ios" href="piantalapianta/">Apri</a></li>
+<li class="ha-android"><img src="icone/listadellaspesa.webp" alt="" width="96" height="96"><div><h3>Lista della Spesa</h3><p>La lista della spesa sempre in tasca.</p></div><a class="per android" href="https://github.com/Ducky1978/Listadellaspesa/releases/latest/download/ListaDellaSpesa.apk">Scarica<small>6,3 MB</small></a><span class="per pc no">Solo su Android</span><span class="per ios no">Solo su Android</span></li>
+<li class="ha-pc ha-android"><img src="icone/sololalampadina.webp" alt="" width="96" height="96"><div><h3>Solo la Lampadina</h3><p>Ricette tradizionali, e idee per svuotare il frigo.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/SoloLaLampadina-Setup.exe">Scarica<small>64 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/SoloLaLampadina.apk">Scarica<small>14 MB</small></a><span class="per ios no">Solo su computer e Android</span></li>
+<li class="ha-pc"><img src="icone/latomboladelloca.webp" alt="" width="96" height="96"><div><h3>La Tombola dell'Oca</h3><p>Ogni numero estratto fa correre le paperelle. Fino a 12 bambini.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/La-Tombola-dell-Oca.exe">Scarica<small>137 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/100tris.webp" alt="" width="96" height="96"><div><h3>100Tris</h3><p>Il tris con cento tabelloni diversi. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/100Tris.exe">Scarica<small>45 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/100Tris.apk">Scarica<small>38 MB</small></a><a class="per ios" href="100tris/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/tictacquack.webp" alt="" width="96" height="96"><div><h3>TicTacQuack</h3><p>Il tris con papere, gnomi e pirati. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/TicTacQuack.exe">Scarica<small>15 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/TicTacQuack.apk">Scarica<small>7,8 MB</small></a><a class="per ios" href="tictacquack/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/runningducks.webp" alt="" width="96" height="96"><div><h3>RunningDucks</h3><p>La corsa delle papere sul fiume. Da 1 a 6 giocatori.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/RunningDucks.exe">Scarica<small>12 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/RunningDucks.apk">Scarica<small>4,5 MB</small></a><a class="per ios" href="runningducks/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/quackmatch.webp" alt="" width="96" height="96"><div><h3>QuackMatch</h3><p>Trova le coppie di papere e personaggi. Da 1 a 4 giocatori.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/QuackMatch.exe">Scarica<small>12 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/QuackMatch.apk">Scarica<small>4,8 MB</small></a><a class="per ios" href="quackmatch/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/forzaquack.webp" alt="" width="96" height="96"><div><h3>ForzaQuack!</h3><p>Metti in fila quattro dischi prima dell'altro. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/ForzaQuack.exe">Scarica<small>10 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/ForzaQuack.apk">Scarica<small>2,6 MB</small></a><a class="per ios" href="forzaquack/">Apri</a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/paperdama.webp" alt="" width="96" height="96"><div><h3>PaperDama</h3><p>La dama italiana con le papere. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PaperDama.exe">Scarica<small>10 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PaperDama.apk">Scarica<small>2,8 MB</small></a><a class="per ios" href="paperdama/">Apri</a></li>
+<li class="ha-pc ha-android"><img src="icone/nomicosepapere.webp" alt="" width="96" height="96"><div><h3>Nomi Cose Papere</h3><p>Nomi, cose e città, ognuno col suo telefono. Da 2 a 6 giocatori.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Nomi-Cose-Papere.exe">Scarica<small>10 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Nomi-Cose-Papere.apk">Scarica<small>3,0 MB</small></a><span class="per ios no">Solo su computer e Android</span></li>
+</ul>
+<h2>Altri programmi</h2>
+<ul>
+<li class="ha-android ha-ios"><img src="icone/diariodivita.webp" alt="" width="96" height="96"><div><h3>Diario di Vita</h3><p>I tuoi ricordi, le foto e una biblioteca da leggere.</p></div><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/DiarioDiVita.apk">Scarica<small>14 MB</small></a><a class="per ios" href="diariodivita/">Apri</a><span class="per pc no">Solo su Android e iPhone</span></li>
+<li class="ha-pc"><img src="icone/pcscattante.webp" alt="" width="96" height="96"><div><h3>PC Scattante</h3><p>Rende più svelti i vecchi portatili.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PC-Scattante.exe">Scarica<small>0,1 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
+<li class="ha-pc"><img src="icone/pcscattanteperwindows7.webp" alt="" width="96" height="96"><div><h3>PC Scattante per Windows 7</h3><p>Lo stesso, per i computer con Windows 7.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PC-Scattante-Windows7.exe">Scarica<small>0,1 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
+<li class="ha-pc"><img src="icone/primathunder.webp" alt="" width="96" height="96"><div><h3>PrimaThunder</h3><p>Copia il disco di un computer su un altro, col cavo di rete.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PrimaThunder.exe">Scarica<small>0,1 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
+<li class="ha-pc"><img src="icone/paperaperroblox.webp" alt="" width="96" height="96"><div><h3>Papera per Roblox</h3><p>La papera gialla da usare in Roblox Studio.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Papera-gioco-di-prova.rbxlx">Scarica<small>0,3 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
+</ul>
+</main>
+<script>
+const U = navigator.userAgent, tasti = [...document.querySelectorAll("nav button")], scegli = d => { document.body.className = d; for (const b of tasti) b.setAttribute("aria-pressed", b.dataset.d === d); };
+for (const b of tasti) b.onclick = () => scegli(b.dataset.d);
+scegli(/Android/.test(U) ? "android" : /iPhone|iPad|iPod/.test(U) || /Mac/.test(U) && navigator.maxTouchPoints > 1 ? "ios" : "pc");
+</script>
+</body>
+</html>

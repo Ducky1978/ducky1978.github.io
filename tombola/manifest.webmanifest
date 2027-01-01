@@ -1,0 +1,1 @@
+{"name": "La Tombola di Ducky", "short_name": "Tombola", "lang": "it", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#123322", "theme_color": "#123322", "icons": [{"src": "icona_192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icona_512.png", "sizes": "512x512", "type": "image/png"}]}
