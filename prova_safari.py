@@ -1,6 +1,6 @@
 # Diario di Vita con il motore di Safari: WebKit di Playwright (pw) oppure Safari vero nell'iPad simulato (sim)
 import sys, time, json, os
-U = "https://ducky1978.github.io/diariodivita/"; M = sys.argv[1]; os.makedirs("esiti", exist_ok=True); D = open("esiti/%s.txt" % M, "w")
+U = "https://ducky1978.github.io/diario/"; M = sys.argv[1]; os.makedirs("esiti", exist_ok=True); D = open("esiti/%s.txt" % M, "w")
 def dire(*a): print(*a, flush=True); D.write(" ".join(map(str, a)) + "\n"); D.flush()
 MIS = """JSON.stringify({w:innerWidth,h:innerHeight,ua:navigator.userAgent.slice(-60),err:window.__e||0,stack:typeof stack==='undefined'?0:stack,armed:typeof SEC==='undefined'?0:[SEC.armed,SEC.open],lock:document.getElementById('lockscr')?lockscr.hidden:0,disp:document.getElementById('shelfBody')?[getComputedStyle(shelfBody).display,getComputedStyle(shelfBody).gridTemplateColumns,getComputedStyle(shelfBody).gridTemplateRows]:0,r:['#shelf','#shelfBody','.h-top','#bk','.h-bottom','#bk .hrow','#cnd','#bk .spine','#sec','#lkOk'].map(s=>{const e=document.querySelector(s);if(!e)return s+' -';const r=e.getBoundingClientRect();return s+' '+[r.x,r.y,r.width,r.height].map(Math.round)}),testo:document.body.innerText.slice(0,80)})"""
 def giro(n, js, tocca, trascina, foto):
