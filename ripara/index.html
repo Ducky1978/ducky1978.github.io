@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Diario di Vita</title>
+<style>body { margin: 0; min-height: 100vh; background: #3B2412; color: #F6E7CC; font: bold 24px/1.5 Georgia, serif; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; } h1 { margin: 20px; } button { font: bold 26px Georgia, serif; color: #3B2412; background: #F6AE3C; border: 0; border-radius: 16px; padding: 20px 36px; margin: 24px; } #i { font-size: 20px; padding: 0 20px; }</style></head>
+<body><h1>Diario di Vita</h1><div id="i">…</div><button id="b">Apri la versione nuova</button>
+<script>
+// quello che scrivi nel Diario sta da un'altra parte e non si tocca: qui si sostituisce solo la copia del programma
+var I = document.getElementById("i"), B = document.getElementById("b"), G = "/diariodivita/";
+var mia = function (n) { return n.indexOf("g_diariodivita-") === 0; }, err = function (e) { I.textContent = "Errore: " + (e && e.message || e); };
+var ver = (navigator.userAgent.match(/Version\/([\d.]+)/) || navigator.userAgent.match(/OS ([\d_]+)/) || [0, "?"])[1];
+function mostra(c) { I.innerHTML = ""; ["Safari " + ver, "Schermo " + innerWidth + " × " + innerHeight, "Copia salvata: " + c].forEach(function (t) { var d = document.createElement("div"); d.textContent = t; I.appendChild(d); }); }
+if (!("caches" in window) || !("serviceWorker" in navigator)) mostra("qui non si può"); else caches.keys().then(function (k) { k = k.filter(mia); mostra(k.length ? k.map(function (n) { return n.split("-")[1]; }).join(", ") : "nessuna"); }).catch(err);
+B.onclick = function () {
+  B.disabled = true; B.textContent = "Un momento…";
+  navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.filter(function (x) { return x.scope.indexOf(G) > 0; }).map(function (x) { return x.unregister(); })); })
+    .then(function () { return caches.keys(); }).then(function (k) { return Promise.all(k.filter(mia).map(function (n) { return caches.delete(n); })); })
+    .then(function () { location.href = G; }).catch(err);
+};
+</script></body></html>
