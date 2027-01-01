@@ -24,13 +24,15 @@ nav button[aria-pressed=true] { background: var(--oro); color: var(--scritta); }
 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 li { display: grid; grid-template: "i t" 1fr "b b" auto / 96px 1fr; gap: 14px; padding: 16px; border-radius: 20px; background: var(--carta); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
 li img { grid-area: i; width: 96px; height: 96px; border-radius: 20px; object-fit: contain; }
-li div { grid-area: t; align-self: center; } h3 { font-size: 23px; } p { margin: 5px 0 0; }
+li > div:not(.riga) { grid-area: t; align-self: center; } h3 { font-size: 23px; } p { margin: 5px 0 0; }
 .per { grid-area: b; display: none; }
 body.pc .pc, body.android .android, body.ios .ios { display: flex; }
 .per { min-height: 52px; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; font-weight: bold; font-size: 20px; text-decoration: none; }
 a.per { background: #2B7A4B; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); } a.per:hover { background: #329159; } a.per:active { box-shadow: none; transform: translateY(2px); }
 a.per small { font-size: 15px; font-weight: normal; }
 .no { background: #EBDCC0; color: #6A4C35; font-size: 17px; font-weight: normal; }
+.riga { grid-area: b; display: none; gap: 8px; } body.pc .riga.pc, body.android .riga.android, body.ios .riga.ios { display: flex; } .riga a.per { flex: 1; display: flex; }
+.copia { flex: none; min-width: 52px; min-height: 52px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--oro); color: var(--scritta); font: bold 17px/1 inherit; font-family: inherit; display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); touch-action: manipulation; } .copia:active { box-shadow: none; transform: translateY(2px); }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
 @media (max-width: 480px) { nav button { padding: 0 13px; font-size: 16px; } main { padding: 0 12px 40px; } li { grid-template-columns: 80px 1fr; padding: 14px; } li img { width: 80px; height: 80px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -66,9 +68,23 @@ a.per small { font-size: 15px; font-weight: normal; }
 </ul>
 <h2>Da stampare in 3D</h2>
 <ul>
-<li class="ha-pc ha-android ha-ios"><img src="icone/trofeo3d.webp" alt="" width="96" height="96"><div><h3>Il trofeo della Papera</h3><p>Il trofeo del Gioco della Papera, in 14 pezzi da stampare e incollare.</p></div><a class="per pc android ios" href="trofeo/Trofeo-della-Papera.zip" download>Scarica<small>66 MB</small></a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/trofeo3d.webp" alt="" width="96" height="96"><div><h3>Il trofeo della Papera intero</h3><p>Un blocco unico, alto 24 cm.</p></div><a class="per pc android ios" href="trofeo/Trofeo-della-Papera-intero.zip" download>Scarica<small>46 MB</small></a></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/trofeo3d.webp" alt="" width="96" height="96"><div><h3>Il trofeo della Papera a pezzi</h3><p>In 14 pezzi da stampare e incollare.</p></div><a class="per pc android ios" href="trofeo/Trofeo-della-Papera.zip" download>Scarica<small>66 MB</small></a></li>
 </ul>
 </main>
+<script>
+// accanto a ogni tasto, il pulsante che copia il link
+(function () {
+  var F = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>';
+  function vecchio(t) { var c = document.createElement("textarea"), ok = false; c.value = t; c.readOnly = true; c.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.appendChild(c); c.select(); c.setSelectionRange(0, t.length); try { ok = document.execCommand("copy"); } catch (e) {} c.remove(); return ok ? Promise.resolve() : Promise.reject(); }
+  function copia(t) { return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).catch(function () { return vecchio(t); }) : vecchio(t); }
+  [].forEach.call(document.querySelectorAll("a.per"), function (a) {
+    var r = document.createElement("div"), b = document.createElement("button"), ora; r.className = "riga " + ["pc", "android", "ios"].filter(function (x) { return a.classList.contains(x); }).join(" "); a.parentNode.insertBefore(r, a); r.appendChild(a); r.appendChild(b);
+    b.type = "button"; b.className = "copia"; b.innerHTML = F; b.title = "Copia il link"; b.setAttribute("aria-label", "Copia il link: " + r.parentNode.querySelector("h3").textContent);
+    b.onclick = function () { function di(t) { b.textContent = t; clearTimeout(ora); ora = setTimeout(function () { b.innerHTML = F; }, 1600); } copia(a.href).then(function () { di("Copiato"); }, function () { di("Riprova"); }); };
+  });
+})();
+</script>
 <script>
 const U = navigator.userAgent, tasti = [...document.querySelectorAll("nav button")], scegli = d => { document.body.className = d; for (const b of tasti) b.setAttribute("aria-pressed", b.dataset.d === d); };
 for (const b of tasti) b.onclick = () => scegli(b.dataset.d);

@@ -1,6 +1,6 @@
 "use strict";
 // apre i pacchi e tiene il gioco sull'iPad: dopo la prima volta si gioca senza internet
-const NOME = "g_forzaquack-abc0fe58d6", PACCHI = ["pacco1.bin"];
+const NOME = "g_forzaquack-34bc68eb71", PACCHI = ["pacco1.bin"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(NOME);
   for (const p of PACCHI) { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(p); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true); let da = 4 + n;

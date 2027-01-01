@@ -1009,14 +1009,20 @@ async function cambiaCon(k){const w=S.settings.pwd;
       if(allE().some(e=>e.hidden&&e.sealed)&&!await ask({title:'Scegliere una Parola Magica nuova?',msg:'Le pagine già sotto chiave restano chiuse finché non scrivi quella vecchia.',ok:'Continua'}))return null;
       KEY=await deriveKey(b64(crypto.getRandomValues(new Uint8Array(32))),crypto.getRandomValues(new Uint8Array(16)))}}
   const n=await newPwd();if(!n){lock();return null}
-  for(const o of (S.settings.pwdOld||[]).slice())if(o.p)try{if(await vecchiaP(new TextDecoder().decode(await crypto.subtle.decrypt({name:'RSA-OAEP'},k,unb64(o.p)))))await riapriV()}catch(_){}      // avanzi di un cambio interrotto
+  for(const giro of[0,1])for(const o of (S.settings.pwdOld||[]).slice())if(o.p)try{if(await vecchiaP(new TextDecoder().decode(await crypto.subtle.decrypt({name:'RSA-OAEP'},k,unb64(o.p))))&&giro)await riapriV()}catch(_){}      // avanzi di un cambio interrotto
   return n}
 /* una pagina passa alla parola nuova insieme ai suoi file e all'archivio, in un colpo solo: o tutto o niente. Cosi' pagina e file stanno sempre sotto la stessa parola */
-async function ripassa(e,o,da,daMK,nk){const recs=[];
-  for(const p of o.c.photos||[])if(p.t){const rec=await phGet(p.id);if(!rec||!rec.enc)continue;if(rec.nat){try{NATIVE.mediaRekey(p.id,daMK)}catch(_){}continue}
+const MKS=new Set();
+async function apreNat(id,m){try{NATIVE.mediaKey(m);const r=await fetch('media/'+id,{headers:{Range:'bytes=0-15'},cache:'no-store'});if(!r.ok)return false;
+  const b=new Uint8Array(await r.arrayBuffer()).subarray(0,16),s=String.fromCharCode(...b);return /^(....(ftyp|moov|mdat|free|skip|wide)|\x1aE\xdf\xa3|RIFF|OggS|ID3|#!AMR|fLaC|caff|\xff[\xe0-\xff]|\x00\x00\x01[\xb3\xba])/s.test(s)}catch(_){return false}}
+async function ripassaNat(id,daMK,prima){const m=MK;if(!NATIVE||!m)return;try{if(await apreNat(id,m))return;let da=prima?daMK:'';
+  for(const x of[daMK,...MKS])if(x&&x!==m&&await apreNat(id,x)){da=x;break}
+  if(da){NATIVE.mediaKey(m);if(!NATIVE.mediaRekey(id,da))throw new Error('filmato non passato')}}finally{try{NATIVE.mediaKey(MK)}catch(_){}}}
+async function ripassa(e,o,da,daMK,nk,prima){const recs=[];
+  for(const p of o.c.photos||[])if(p.t){const rec=await phGet(p.id);if(!rec||!rec.enc)continue;if(rec.nat){await ripassaNat(p.id,daMK,prima);continue}
     let b;try{b=await mediaBlob(rec,da)}catch(_){try{b=await mediaBlob(rec,nk)}catch(_){continue}}const iv=crypto.getRandomValues(new Uint8Array(12)),r={enc:1,iv,mime:b.type,ct:await crypto.subtle.encrypt({name:'AES-GCM',iv},nk,await b.arrayBuffer())};
     if(allE().some(x=>x!==e&&(x.photos||[]).some(q=>q.id===p.id)))p.id=uid()+'z'+recs.length;recs.push([p.id,r])}
-  const nuovo=await enc(nk,JSON.stringify({c:o.c,pd:o.pd||{}})),prima=e.sealed;e.sealed=nuovo;const testo=serialize();e.sealed=prima;
+  const nuovo=await enc(nk,JSON.stringify({c:o.c,pd:o.pd||{}})),sig=e.sealed;e.sealed=nuovo;const testo=serialize();e.sealed=sig;
   await new Promise((ok,no)=>{let tx;try{tx=db.transaction(['photos','kv'],'readwrite');tx.oncomplete=()=>ok();tx.onerror=tx.onabort=()=>no(tx.error);const f=tx.objectStore('photos');for(const[i,r]of recs)f.put(r,i);tx.objectStore('kv').put(testo,'state')}catch(x){try{tx.abort()}catch(_){}no(x)}});
   e.sealed=nuovo}
 async function ripassaBozza(da,nk){try{const r=await kvGet('draft');if(r&&r.enc)await kvSet('draft',{...r,enc:await enc(nk,await dec(da,r.enc))})}catch(_){}}
@@ -1028,12 +1034,12 @@ async function mettiParola(a){const vecchia=S.settings.pwd,po=S.settings.pwdOld,
     S.settings.pwd=np;if(vecchia)S.settings.pwdOld=(po||[]).concat({salt:vecchia.salt,check:vecchia.check,p:vecchia.p||''});
     try{await persist()}catch(_){S.settings.pwd=vecchia;rimetti();toast('Non sono riuscito a salvare');return false}
     KEY=nk;await setMK(a,salt);await ripassaBozza(oldKey,nk);let male=false;
-    for(const[e,o]of lista)try{if(NATIVE&&KEY!==nk)throw 0;await ripassa(e,o,oldKey,oldMK,nk)}catch(_){male=true;chiudiE(e)}
+    for(const[e,o]of lista)try{if(NATIVE&&KEY!==nk)throw 0;await ripassa(e,o,oldKey,oldMK,nk,true)}catch(_){male=true;chiudiE(e)}
     if(!male&&!allE().some(e=>e.hidden&&e.sealed&&!lista.some(x=>x[0]===e)))rimetti();
     try{await persist()}catch(_){}return true}finally{busy('')}}
 /* la parola di prima torna in mente: le pagine rimaste chiuse si riaprono con quella nuova */
 let VK=null;
-async function vecchiaP(p){const l=[];for(const o of S.settings.pwdOld||[])try{const k=await deriveKey(p,unb64(o.salt));if(await dec(k,o.check)==='DiarioDiVita')l.push({k,mk:await mkOf(p,unb64(o.salt))})}catch(_){}VK=l.length?l:null;return !!VK}
+async function vecchiaP(p){const l=[];for(const o of S.settings.pwdOld||[])try{const k=await deriveKey(p,unb64(o.salt));if(await dec(k,o.check)==='DiarioDiVita'){const mk=await mkOf(p,unb64(o.salt));MKS.add(mk);l.push({k,mk})}}catch(_){}VK=l.length?l:null;return !!VK}
 async function riapriV(){const vv=VK,k=KEY;VK=null;if(!vv||!k)return 0;let n=0,male=false;
   for(const v of vv)await ripassaBozza(v.k,k);
   for(const e of allE()){if(KEY!==k)break;if(!e.hidden||!e.sealed||isOpen(e))continue;let o=null,v;for(v of vv)try{o=JSON.parse(await dec(v.k,e.sealed));break}catch(_){}
@@ -2020,10 +2026,11 @@ function drawSettings(){const n=S.settings.notif;
   <div class="panel"><label>Copia di sicurezza</label>
    <button class="btn wide" id="bOut">Salva una copia</button><button class="btn wide" id="bIn">Carica una copia</button></div>
   <div class="panel"><label>Novità della versione ${VERSION}</label><ul class="news">${NEWS.map(n=>`<li>${n}</li>`).join('')}</ul></div>
-  <div class="panel" style="text-align:center"><label>Informazioni</label><p style="margin:6px 0 2px;font:400 22px Uncial,serif;color:var(--rub)">Diario Di Vita</p><p style="margin:0">versione ${VERSION}</p><p style="margin:10px 0 0;font-size:18px">di <b>Giovanni Bretti</b> <img class="duck" src="paperella.png" alt=""></p></div>`}
+  <div class="panel" style="text-align:center"><label>Informazioni</label><p style="margin:6px 0 2px;font:400 22px Uncial,serif;color:var(--rub)">Diario Di Vita</p><p style="margin:0">versione ${VERSION}</p><p style="margin:10px 0 0;font-size:18px">di <b>Giovanni Bretti</b> <img class="duck" src="paperella.png" alt=""></p>${window.AGGIORNA||NATIVE?'<button class="btn wide" id="bAgg" style="margin-top:12px">Aggiorna</button>':''}</div>`}
 $('#settingsBody').addEventListener('change',async ev=>{if(ev.target.id!=='nOn')return;const n=S.settings.notif;n.on=$('#nOn').checked;await persist();
   if(NATIVE){if(n.on)NATIVE.askNotifPermission();NATIVE.setReminder(n.on,n.every,n.hour)}});
 $('#settingsBody').addEventListener('click',async ev=>{const id=ev.target.id;
+  if(id==='bAgg')return window.AGGIORNA?AGGIORNA():void(location.href='https://ducky1978.github.io/aggiorna/?app=it.diariodivita.app&v='+VERSION);
   if(id==='nTest'){if(!NATIVE)return toast('Funziona nell’app installata');NATIVE.askNotifPermission();syncNative();if(!NATIVE.testNotification())toast('Serve almeno un bel ricordo non sigillato')}
   if(id==='pNew'){if(await createPwd())drawSettings()}
   if(id==='pLock'){lockAll();toast('Tutto richiuso a chiave')}

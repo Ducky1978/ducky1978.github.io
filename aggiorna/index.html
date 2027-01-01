@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aggiorna</title><meta name="robots" content="noindex"><meta name="theme-color" content="#3B2412"><link rel="icon" href="../papaveri_192.png">
+<style>
+html, body { margin: 0; min-height: 100%; background: #3B2412; } body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 20px; box-sizing: border-box; color: #F6E7CC; font: bold 26px/1.25 Georgia, serif; text-align: center; }
+img { width: 150px; height: 150px; object-fit: contain; } h1 { margin: 0; font-size: 34px; } p { margin: 0; } a { color: #3B2412; background: #F6AE3C; padding: 18px 44px; border-radius: 16px; text-decoration: none; box-shadow: 0 5px 16px rgba(0,0,0,.45); } a.casa { background: none; color: #F6E7CC; box-shadow: none; font-size: 20px; padding: 8px; text-decoration: underline; }
+</style></head>
+<body><img id="i" src="../papaveri_192.png" alt=""><h1 id="n">I giochi di Ducky</h1><p id="t">Un momento…</p>
+<script>
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), numeri = v => String(v || "").split(".").map(n => parseInt(n, 10) || 0), nuova = (a, b) => { a = numeri(a); b = numeri(b); for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0); return false; };
+const tasto = (t, h, c) => document.body.append(Object.assign(document.createElement("a"), { textContent: t, href: h, className: c || "" }));
+fetch("versioni.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(l => {
+  const a = Object.hasOwn(l, q.get("app") || "") ? l[q.get("app")] : null; if (!a) { $("t").textContent = ""; return tasto("Tutti i giochi", "../"); }
+  $("i").src = "../icone/" + a.icona; $("n").textContent = a.nome;
+  if (!nuova(a.v, q.get("v"))) $("t").textContent = "Hai già l'ultima"; else { $("t").textContent = "C'è la versione " + a.v; tasto("Scarica", "https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/" + a.apk); }
+}).catch(() => { $("t").textContent = "Controlla internet e riprova"; });
+</script></body></html>

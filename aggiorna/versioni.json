@@ -1,0 +1,74 @@
+{
+ "it.ducky.ninjatris": {
+  "nome": "NinjaTris",
+  "v": "3.7",
+  "apk": "NinjaTris.apk",
+  "icona": "ninjatris.webp"
+ },
+ "it.moricone.tombola": {
+  "nome": "La Tombola di Ducky",
+  "v": "1.2",
+  "apk": "La.Tombola.di.Moricone.apk",
+  "icona": "latomboladiducky.webp"
+ },
+ "it.moricone.papera": {
+  "nome": "Il Gioco della Papera",
+  "v": "2.6",
+  "apk": "Il-Gioco-della-Papera.apk",
+  "icona": "ilgiocodellapapera.webp"
+ },
+ "it.diariodivita.app": {
+  "nome": "Diario di Vita",
+  "v": "1.78",
+  "apk": "DiarioDiVita.apk",
+  "icona": "diariodivita.webp"
+ },
+ "it.piantalapianta.app": {
+  "nome": "PiantaLaPianta",
+  "v": "1.9.4",
+  "apk": "PiantaLaPianta.apk",
+  "icona": "piantalapianta.webp"
+ },
+ "it.ducky.tris": {
+  "nome": "100Tris",
+  "v": "1.5",
+  "apk": "100Tris.apk",
+  "icona": "100tris.webp"
+ },
+ "it.moricone.tictacquack": {
+  "nome": "TicTacQuack",
+  "v": "1.9",
+  "apk": "TicTacQuack.apk",
+  "icona": "tictacquack.webp"
+ },
+ "it.ducky.quackmatch": {
+  "nome": "QuackMatch",
+  "v": "1.5",
+  "apk": "QuackMatch.apk",
+  "icona": "quackmatch.webp"
+ },
+ "it.ducky.runningducks": {
+  "nome": "RunningDucks",
+  "v": "1.5",
+  "apk": "RunningDucks.apk",
+  "icona": "runningducks.webp"
+ },
+ "it.ducky.paperdama": {
+  "nome": "PaperDama",
+  "v": "1.5",
+  "apk": "PaperDama.apk",
+  "icona": "paperdama.webp"
+ },
+ "it.ducky.forzaquack": {
+  "nome": "ForzaQuack!",
+  "v": "1.5",
+  "apk": "ForzaQuack.apk",
+  "icona": "forzaquack.webp"
+ },
+ "it.ducky.nomicose": {
+  "nome": "Nomi Cose Papere",
+  "v": "1.7",
+  "apk": "Nomi-Cose-Papere.apk",
+  "icona": "nomicosepapere.webp"
+ }
+}

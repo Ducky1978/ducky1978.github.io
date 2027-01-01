@@ -1,6 +1,6 @@
 "use strict";
 // apre i pacchi e tiene il gioco sull'iPad: dopo la prima volta si gioca senza internet
-const NOME = "g_tombola-07a7b297e2", PACCHI = ["pacco1.bin", "pacco2.bin", "pacco3.bin", "pacco4.bin", "pacco5.bin", "pacco6.bin", "pacco7.bin", "pacco8.bin", "pacco9.bin", "pacco10.bin", "pacco11.bin"];
+const NOME = "g_tombola-8ff17ae666", PACCHI = ["pacco1.bin", "pacco2.bin", "pacco3.bin", "pacco4.bin", "pacco5.bin", "pacco6.bin", "pacco7.bin", "pacco8.bin", "pacco9.bin", "pacco10.bin", "pacco11.bin"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(NOME);
   for (const p of PACCHI) { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(p); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true); let da = 4 + n;

@@ -1,6 +1,6 @@
 "use strict";
 // apre i pacchi e tiene il gioco sull'iPad: dopo la prima volta si gioca senza internet
-const NOME = "g_papera-57cbe42b1a", PACCHI = ["pacco1.bin", "pacco2.bin", "pacco3.bin"];
+const NOME = "g_papera-6bb1d6b170", PACCHI = ["pacco1.bin", "pacco2.bin", "pacco3.bin"];
 self.addEventListener("install", e => e.waitUntil((async () => {
   const c = await caches.open(NOME);
   for (const p of PACCHI) { const r = await fetch(p, { cache: "no-cache" }); if (!r.ok) throw new Error(p); const b = await r.arrayBuffer(), n = new DataView(b).getUint32(0, true); let da = 4 + n;

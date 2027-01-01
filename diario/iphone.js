@@ -53,6 +53,15 @@
   const stile = t => document.head.append(Object.assign(document.createElement("style"), { textContent: t }));
   if (!APP) stile("#t_esci, #i_esci { display: none !important; } html, body { position: fixed; inset: 0; width: 100%; overscroll-behavior: none; -webkit-touch-callout: none; } img { -webkit-user-drag: none; }"); stile("#a_casa { position: fixed; z-index: 2147483000; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: 94vw; box-sizing: border-box; padding: 8px 10px 8px 18px; border-radius: 16px; background: #F6E7CC; color: #3B2412; font: bold 17px Georgia, serif; box-shadow: 0 6px 22px rgba(0,0,0,.5); } #a_casa svg { vertical-align: -6px; margin: 0 4px; } #a_casa a { color: inherit; } #a_casa button { all: unset; box-sizing: border-box; width: 44px; height: 44px; flex: none; border-radius: 10px; background: #3B2412; color: #F6E7CC; font: 20px/44px sans-serif; text-align: center; cursor: pointer; }");      // da una pagina non si puo' chiudere l'app
   if (!APP) for (const e of ["gesturestart", "dblclick"]) document.addEventListener(e, x => x.preventDefault(), { passive: false });
+  // «Aggiorna» nelle impostazioni: cerca la versione nuova e si riapre
+  window.AGGIORNA = async () => {
+    const d = document.getElementById("agg_d") || document.body.appendChild(Object.assign(document.createElement("div"), { id: "agg_d" })); d.style.cssText = "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483001;font:bold 24px Georgia,serif;color:#3B2412;background:#F6E7CC;border:3px solid #7A4A14;border-radius:16px;padding:18px 34px;box-shadow:0 8px 26px rgba(0,0,0,.6);white-space:nowrap";
+    const di = (t, via) => { d.textContent = t; clearTimeout(d.t); if (via) d.t = setTimeout(() => d.remove(), 2200); }; di("Un momento…");
+    try {
+      const r = await navigator.serviceWorker.getRegistration(); if (!r) throw 0; let s = null; r.addEventListener("updatefound", () => { s = r.installing; }); await r.update(); for (let i = 0; i < 15 && !s; i++) { s = r.installing || r.waiting; if (!s) await new Promise(ok => setTimeout(ok, 100)); }
+      if (!s) return di("Hai già l'ultima", true); const guarda = () => { if (s.state === "activated") location.reload(); else if (s.state === "redundant") di("Controlla internet e riprova", true); }; s.addEventListener("statechange", guarda); guarda();
+    } catch (e) { di("Controlla internet e riprova", true); }
+  };
   if ("serviceWorker" in navigator) {
     addEventListener("load", () => navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).then(r => setTimeout(() => r.active.postMessage("tutto"), 4000)).catch(() => {}));
     // la versione nuova e' pronta: se non si e' ancora toccato niente si riapre da sola, altrimenti un tasto
