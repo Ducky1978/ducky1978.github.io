@@ -1,0 +1,26 @@
+name: Programmi
+on:
+  push:
+    branches: [pezzi]
+    paths: [programmi.txt]
+permissions:
+  contents: write
+jobs:
+  programmi:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: pezzi
+      - name: Ricomponi, controlla, sostituisci
+        run: |
+          n=$(head -1 pezzi/programmi.txt | tr -dc 'a-z0-9')
+          gh release download carico --repo "$GITHUB_REPOSITORY" --dir giu --pattern "${n}_*"
+          cat giu/${n}_* > $n.tar
+          sed -n 2p pezzi/programmi.txt | sha256sum -c
+          mkdir nuovi
+          tar xf $n.tar -C nuovi
+          t=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          gh release upload "$t" nuovi/* --repo "$GITHUB_REPOSITORY" --clobber
