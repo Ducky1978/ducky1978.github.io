@@ -1,0 +1,37 @@
+{
+ "id": "/",
+ "name": "I giochi di Ducky",
+ "short_name": "I giochi di Ducky",
+ "lang": "it",
+ "start_url": "/",
+ "scope": "/",
+ "display": "minimal-ui",
+ "background_color": "#17472F",
+ "theme_color": "#123A28",
+ "icons": [
+  {
+   "src": "papaveri_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "papaveri_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "papaveri_tondo_192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "papaveri_tondo_512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
