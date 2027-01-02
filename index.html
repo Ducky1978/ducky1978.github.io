@@ -5,51 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>I giochi di Ducky</title>
 <meta name="description" content="Tutti i giochi di Ducky, per computer, Android, iPhone e iPad.">
-<link rel="icon" type="image/png" sizes="192x192" href="papaveri_192.png"><link rel="icon" type="image/png" sizes="512x512" href="papaveri_512.png"><link rel="apple-touch-icon" sizes="180x180" href="papaveri_180.png"><meta name="apple-mobile-web-app-title" content="I giochi di Ducky"><link rel="manifest" href="giochi.webmanifest"><meta name="theme-color" content="#123A28">
+<link rel="icon" type="image/png" sizes="192x192" href="papaveri_192.png"><link rel="icon" type="image/png" sizes="512x512" href="papaveri_512.png"><link rel="apple-touch-icon" sizes="180x180" href="papaveri_180.png"><meta name="apple-mobile-web-app-title" content="I giochi di Ducky"><link rel="manifest" href="giochi.webmanifest"><meta name="theme-color" content="#010604">
+<script>document.documentElement.className = "js";</script>
 <style>
-:root { --panno: #17472F; --panno2: #0F3221; --legno: #6B3A1E; --legno2: #4A2612; --oro: #E4B95B; --carta: #FBF1DC; --scritta: #3A2112; }
-* { box-sizing: border-box; }
-html { background: var(--panno2); scroll-behavior: smooth; }
-body { margin: 0; min-height: 100vh; color: var(--scritta); font: 18px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif; background: radial-gradient(120% 70vh at 50% 0, #236242, var(--panno) 55%, var(--panno2)); }
-header { text-align: center; color: #FFF3D6; padding: max(26px, env(safe-area-inset-top)) 16px 8px; }
-header img { height: 140px; width: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
-h1, h2, h3 { font-family: "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.15; margin: 0; }
-h1 { font-size: clamp(34px, 7vw, 54px); margin-top: 12px; color: var(--oro); text-shadow: 0 2px 0 #3A2112, 0 4px 14px rgba(0,0,0,.4); }
-h2 { color: var(--oro); font-size: 28px; margin: 34px 4px 14px; }
-main { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
-nav { position: sticky; top: 0; z-index: 2; padding: 12px 0; display: flex; justify-content: center; }
-nav div { display: flex; gap: 6px; padding: 6px; border-radius: 18px; background: linear-gradient(var(--legno), var(--legno2)); box-shadow: 0 6px 18px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,160,.3); }
-nav button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 13px; background: none; color: #F4DFBB; font-family: inherit; font-size: 18px; font-weight: bold; line-height: 1.1; cursor: pointer; }
-nav button[aria-pressed=true] { background: var(--oro); color: var(--scritta); }
-ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-li { display: grid; grid-template: "i t" 1fr "b b" auto / 96px 1fr; gap: 14px; padding: 16px; border-radius: 20px; background: var(--carta); box-shadow: 0 6px 16px rgba(0,0,0,.35); }
-li img { grid-area: i; width: 96px; height: 96px; border-radius: 20px; object-fit: contain; }
-li > div:not(.riga) { grid-area: t; align-self: center; } h3 { font-size: 23px; } p { margin: 5px 0 0; }
-.per { grid-area: b; display: none; }
+:root { --nero: #010604; --verde: #2BFF88; --chiaro: #D6FFE6; --spento: #8FD9AE; --giallo: #FFD927; --azzurro: #43B8F2; --basso: 76px; --font: "Cascadia Mono", Consolas, Menlo, "Roboto Mono", "Droid Sans Mono", monospace; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { background: var(--nero); }
+body { margin: 0; min-height: 100vh; color: var(--chiaro); font: 17px/1.5 var(--font); overflow-x: hidden; }
+#pioggia, #effetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+#pioggia { z-index: 0; } #effetti { z-index: 9; }
+.righe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; background: repeating-linear-gradient(rgba(0,0,0,0) 0 2px, rgba(0,0,0,.09) 2px 4px); }
+button, a { touch-action: manipulation; } button { font-family: inherit; cursor: pointer; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+
+.menu { position: sticky; top: 0; z-index: 5; background: rgba(1,8,4,.94); border-bottom: 1px solid #1C8F50; box-shadow: 0 0 24px rgba(43,255,136,.28); padding: env(safe-area-inset-top) 6px 0; }
+.menu div { max-width: 1000px; margin: 0 auto; display: flex; }
+.menu a { flex: 1 1 auto; min-height: 54px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--spento); text-decoration: none; font-weight: bold; font-size: clamp(11.5px, 3.45vw, 19px); position: relative; white-space: nowrap; }
+.menu a::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 3px; background: var(--verde); box-shadow: 0 0 12px var(--verde), 0 0 26px var(--verde); transform: scaleX(0); transition: transform .35s; }
+.menu a:hover { color: #fff; } .menu a[aria-current] { color: #fff; text-shadow: 0 0 12px var(--verde); } .menu a[aria-current]::after { transform: none; }
+
+main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 16px calc(var(--basso) + 34px + env(safe-area-inset-bottom)); }
+.js .pagina { display: none; } .js .pagina.qui { display: block; }
+.scena { position: relative; } .alone { position: absolute; z-index: -1; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; opacity: 0; pointer-events: none; } #a0 { background: radial-gradient(closest-side, rgba(43,255,136,.5), rgba(43,255,136,.14) 45%, rgba(43,255,136,0)); } #a1 { background: radial-gradient(closest-side, rgba(255,217,39,.42), rgba(255,217,39,.12) 45%, rgba(255,217,39,0)); } #a2 { z-index: 2; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; background: radial-gradient(closest-side, rgba(245,255,232,.95), rgba(190,255,215,.5) 22%, rgba(43,255,136,.16) 50%, rgba(43,255,136,0)); }
+#papera { display: block; width: min(100%, 640px); height: clamp(250px, 44vh, 420px); margin: 6px auto 0; }
+h1, h2 { text-align: center; color: #fff; text-shadow: 0 0 10px var(--verde), 0 0 34px rgba(43,255,136,.75); position: relative; }
+h1 { font-size: clamp(27px, 7.4vw, 58px); margin: 2px 0 26px; } h2 { font-size: clamp(30px, 8vw, 52px); margin: 24px 0 20px; }
+h1::before, h1::after, h2::before, h2::after { content: attr(data-t); position: absolute; top: 0; left: 0; width: 100%; opacity: 0; pointer-events: none; }
+h1::before, h2::before { color: var(--azzurro); text-shadow: none; animation: storto 7s infinite steps(1); } h1::after, h2::after { color: var(--giallo); text-shadow: none; animation: storto 7s .07s infinite steps(1) reverse; }
+@keyframes storto { 0%, 91%, 100% { opacity: 0; } 92% { opacity: .9; transform: translate(-6px,2px); clip-path: polygon(0 10%,100% 10%,100% 34%,0 34%); } 94% { opacity: .9; transform: translate(7px,-2px); clip-path: polygon(0 58%,100% 58%,100% 82%,0 82%); } 96% { opacity: .9; transform: translate(-3px,0) skewX(-9deg); clip-path: polygon(0 36%,100% 36%,100% 54%,0 54%); } 97% { opacity: 0; } }
+
+.porte { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.porta, li { position: relative; border: 1px solid #1C8F50; border-radius: 6px; background: rgba(2,18,10,.9); box-shadow: 0 0 0 1px #000, 0 0 18px rgba(43,255,136,.14), inset 0 0 34px rgba(43,255,136,.07); transition: transform .18s ease-out, box-shadow .25s, border-color .25s; will-change: transform; }
+.porta::before, li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(43,255,136,.34), rgba(43,255,136,0) 70%); }
+.porta::after, li::after { content: ""; position: absolute; top: -1px; left: -1px; right: -1px; bottom: -1px; pointer-events: none; border-radius: inherit; background: linear-gradient(var(--verde), var(--verde)) 0 0/26px 3px, linear-gradient(var(--verde), var(--verde)) 0 0/3px 26px, linear-gradient(var(--verde), var(--verde)) 100% 100%/26px 3px, linear-gradient(var(--verde), var(--verde)) 100% 100%/3px 26px; background-repeat: no-repeat; transition: background-size .3s; }
+.su { border-color: var(--verde) !important; box-shadow: 0 0 0 1px #000, 0 0 34px rgba(43,255,136,.5), inset 0 0 34px rgba(43,255,136,.14) !important; } .su::before { opacity: 1 !important; }
+.su::after { background-size: 100% 3px, 3px 100%, 100% 3px, 3px 100% !important; }
+.porta { display: flex; align-items: center; gap: 14px; padding: 18px; min-height: 126px; text-decoration: none; color: inherit; }
+.porta b { flex: 1; font-size: clamp(22px, 5.6vw, 29px); color: #fff; line-height: 1.15; } .porta i { font-style: normal; display: block; font-size: 17px; font-weight: normal; color: var(--spento); margin-top: 5px; }
+.porta span { display: flex; } .porta img { width: 56px; height: 56px; object-fit: contain; border-radius: 12px; margin-left: -14px; animation: galla 3.4s ease-in-out infinite alternate; } .porta img:nth-child(2) { animation-delay: -1.1s; } .porta img:nth-child(3) { animation-delay: -2.3s; }
+@keyframes galla { from { transform: translateY(-5px) rotate(-3deg); } to { transform: translateY(5px) rotate(3deg); } }
+
+.dove { display: none; justify-content: center; gap: 8px; margin: 22px 0; } .js .dove.qui { display: flex; }
+.dove button { min-height: 50px; padding: 0 clamp(9px, 2.8vw, 20px); border: 1px solid #1C8F50; border-radius: 6px; background: rgba(2,18,10,.92); color: var(--spento); font-size: clamp(14px, 3.9vw, 18px); font-weight: bold; } .dove button[aria-pressed=true] { background: var(--verde); color: #00210F; box-shadow: 0 0 22px rgba(43,255,136,.65); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+li { display: grid; grid-template: "i t" 1fr "b b" auto / 92px 1fr; gap: 14px; padding: 16px; }
+li img { grid-area: i; width: 92px; height: 92px; border-radius: 16px; object-fit: contain; } li > * { position: relative; }
+li > div:not(.riga) { grid-area: t; align-self: center; min-width: 0; } h3 { font-size: 21px; color: #fff; text-shadow: 0 0 12px rgba(43,255,136,.8); overflow-wrap: anywhere; } p { margin: 6px 0 0; font-size: 16px; line-height: 1.42; }
+.per { grid-area: b; display: none; min-height: 54px; align-items: center; justify-content: center; gap: 10px; border-radius: 6px; font-weight: bold; font-size: 19px; text-decoration: none; }
 body.pc .pc, body.android .android, body.ios .ios { display: flex; }
-.per { min-height: 52px; align-items: center; justify-content: center; gap: 10px; border-radius: 14px; font-weight: bold; font-size: 20px; text-decoration: none; }
-a.per { background: #2B7A4B; color: #fff; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); } a.per:hover { background: #329159; } a.per:active { box-shadow: none; transform: translateY(2px); }
-a.per small { font-size: 15px; font-weight: normal; }
-.no { background: #EBDCC0; color: #6A4C35; font-size: 17px; font-weight: normal; }
-.riga { grid-area: b; display: none; gap: 8px; } body.pc .riga.pc, body.android .riga.android, body.ios .riga.ios { display: flex; } .riga a.per { flex: 1; display: flex; }
-.copia { flex: none; min-width: 52px; min-height: 52px; padding: 0 12px; border: 0; border-radius: 14px; background: var(--oro); color: var(--scritta); font: bold 17px/1 inherit; font-family: inherit; display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 -3px 0 rgba(0,0,0,.22); touch-action: manipulation; } .copia:active { box-shadow: none; transform: translateY(2px); }
-:focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
-@media (max-width: 480px) { nav button { padding: 0 13px; font-size: 16px; } main { padding: 0 12px 40px; } li { grid-template-columns: 80px 1fr; padding: 14px; } li img { width: 80px; height: 80px; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a.per { background: var(--verde); color: #00210F; box-shadow: 0 0 16px rgba(43,255,136,.4); overflow: hidden; position: relative; } a.per::after { content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 30%; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0)); animation: lampo 5s infinite; } a.per:hover { background: #7DFFB7; } a.per:active { transform: scale(.97); }
+@keyframes lampo { 0%, 78% { transform: none; } 100% { transform: translateX(520%); } }
+a.per small { font-size: 15px; font-weight: normal; } .no { border: 1px dashed #2C7B50; color: var(--spento); font-size: 15px; font-weight: normal; text-align: center; padding: 0 8px; }
+.riga { grid-area: b; display: none; gap: 8px; } .riga a.per { flex: 1; display: flex; }
+.copia { flex: none; min-width: 54px; min-height: 54px; padding: 0 12px; border: 1px solid var(--verde); border-radius: 6px; background: #03180D; color: var(--verde); font-weight: bold; font-size: 16px; display: grid; place-items: center; } .copia:hover { background: #0A3A20; }
+
+.passi { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; background: rgba(1,8,4,.94); border-top: 1px solid #1C8F50; box-shadow: 0 0 24px rgba(43,255,136,.28); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 10px; }
+.passi button { flex: 0 1 210px; min-height: 56px; border: 1px solid var(--verde); border-radius: 6px; background: #03180D; color: #fff; font-size: clamp(15px, 4.3vw, 20px); font-weight: bold; padding: 0 6px; } .passi button:hover { background: #0A3A20; box-shadow: 0 0 20px rgba(43,255,136,.5); } .passi button:active { transform: scale(.96); }
+:focus-visible { outline: 3px solid var(--giallo); outline-offset: 3px; } h1:focus, h2:focus { outline: none; }
+
+.entra li, .entra .porta { animation: accendi .55s both cubic-bezier(.2,.9,.3,1); animation-delay: calc(var(--n, 0) * 55ms); }
+@keyframes accendi { 0% { opacity: 0; clip-path: polygon(0 49%,100% 49%,100% 51%,0 51%); filter: brightness(4); } 45% { opacity: 1; clip-path: polygon(0 47%,100% 47%,100% 53%,0 53%); filter: brightness(3); } 100% { opacity: 1; clip-path: polygon(0 0,100% 0,100% 100%,0 100%); filter: none; } }
+.scossa { animation: scossa .34s steps(1); }
+@keyframes scossa { 0% { transform: translateX(-9px) skewX(3deg); filter: hue-rotate(60deg); } 20% { transform: translateX(11px) skewX(-5deg); } 40% { transform: translateX(-5px) scaleY(1.03); filter: hue-rotate(-50deg); } 60% { transform: translateX(7px) skewX(2deg); } 80% { transform: translateX(-2px); filter: none; } }
+@media (max-width: 480px) { main { padding-left: 12px; padding-right: 12px; } li { grid-template-columns: 78px 1fr; padding: 14px; } li img { width: 78px; height: 78px; } .porta { min-height: 104px; padding: 14px; } .porta img { width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body class="pc">
-<header><img src="papera_gomma.webp" alt=""><h1>I giochi di Ducky</h1></header>
+<canvas id="pioggia" aria-hidden="true"></canvas>
+<nav class="menu" aria-label="Pagine"><div><a href="#home">Home</a><a href="#giochi">Giochi</a><a href="#utilita">Utilità</a><a href="#pc">Per il PC</a><a href="#creazioni">Creazioni</a></div></nav>
 <main>
-<nav><div role="group" aria-label="Il tuo dispositivo"><button data-d="pc">Computer</button><button data-d="android">Android</button><button data-d="ios">iPhone e iPad</button></div></nav>
+<section class="pagina" id="p-home"><div class="scena"><div class="alone" id="a0"></div><div class="alone" id="a1"></div><div class="alone" id="a2"></div><canvas id="papera" role="img" aria-label="La papera di gomma"></canvas></div><h1 tabindex="-1">I giochi di Ducky</h1><div class="porte"><a class="porta" href="#giochi"><b>Giochi<i>12 giochi</i></b><span><img src="icone/ninjatris.webp" alt=""><img src="icone/latomboladiducky.webp" alt=""><img src="icone/ilgiocodellapapera.webp" alt=""></span></a><a class="porta" href="#utilita"><b>Utilità<i>4 app</i></b><span><img src="icone/diariodivita.webp" alt=""><img src="icone/piantalapianta.webp" alt=""><img src="icone/listadellaspesa.webp" alt=""></span></a><a class="porta" href="#pc"><b>Per il PC<i>3 programmi</i></b><span><img src="icone/pcscattante.webp" alt=""><img src="icone/pcscattanteperwindows7.webp" alt=""><img src="icone/primathunder.webp" alt=""></span></a><a class="porta" href="#creazioni"><b>Creazioni<i>3 modelli</i></b><span><img src="icone/trofeo3d.webp" alt=""><img src="icone/paperaperroblox.webp" alt=""></span></a></div></section>
+<div class="dove" role="group" aria-label="Il tuo dispositivo"><button data-d="pc">Computer</button><button data-d="android">Android</button><button data-d="ios">iPhone e iPad</button></div>
+<section class="pagina" id="p-giochi"><h2 tabindex="-1">Giochi</h2>
 <ul>
 <li class="ha-pc ha-android ha-ios"><img src="icone/ninjatris.webp" alt="" width="96" height="96"><div><h3>NinjaTris</h3><p>Il tris dei ninja: lancia le stelle e conquista le cinture. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/NinjaTris.exe">Scarica<small>22 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/NinjaTris.apk">Scarica<small>15 MB</small></a><a class="per ios" href="NinjaTris/">Apri</a></li>
 <li class="ha-pc ha-android ha-ios"><img src="icone/latomboladiducky.webp" alt="" width="96" height="96"><div><h3>La Tombola di Ducky</h3><p>La tombola di Natale, col cestello che gira e tante frasi divertenti.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/La.Tombola.di.Moricone.exe">Scarica<small>78 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/La.Tombola.di.Moricone.apk">Scarica<small>61 MB</small></a><a class="per ios" href="tombola/">Apri</a></li>
 <li class="ha-pc ha-android ha-ios"><img src="icone/ilgiocodellapapera.webp" alt="" width="96" height="96"><div><h3>Il Gioco della Papera</h3><p>Tira i dadi e arriva per primo al 90. Fino a 12 giocatori.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Il-Gioco-della-Papera.exe">Scarica<small>88 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Il-Gioco-della-Papera.apk">Scarica<small>17 MB</small></a><a class="per ios" href="papera/">Apri</a></li>
-<li class="ha-android ha-ios"><img src="icone/diariodivita.webp" alt="" width="96" height="96"><div><h3>Diario di Vita</h3><p>I tuoi ricordi, le foto e una biblioteca da leggere.</p></div><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/DiarioDiVita.apk">Scarica<small>14 MB</small></a><a class="per ios" href="diario/">Apri</a><span class="per pc no">Solo su Android e iPhone</span></li>
-<li class="ha-pc ha-android ha-ios"><img src="icone/piantalapianta.webp" alt="" width="96" height="96"><div><h3>PiantaLaPianta</h3><p>Orto, frutteto e piante di casa: cosa fare, giorno per giorno.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PiantaLaPianta-PC.html">Scarica<small>2,5 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PiantaLaPianta.apk">Scarica<small>0,7 MB</small></a><a class="per ios" href="pianta/">Apri</a></li>
-<li class="ha-android"><img src="icone/listadellaspesa.webp" alt="" width="96" height="96"><div><h3>Lista della Spesa</h3><p>La lista della spesa sempre in tasca.</p></div><a class="per android" href="https://github.com/Ducky1978/Listadellaspesa/releases/latest/download/ListaDellaSpesa.apk">Scarica<small>6,3 MB</small></a><span class="per pc no">Solo su Android</span><span class="per ios no">Solo su Android</span></li>
-<li class="ha-pc ha-android"><img src="icone/sololalampadina.webp" alt="" width="96" height="96"><div><h3>Solo la Lampadina</h3><p>Ricette tradizionali, e idee per svuotare il frigo.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/SoloLaLampadina-Setup.exe">Scarica<small>64 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/SoloLaLampadina.apk">Scarica<small>14 MB</small></a><span class="per ios no">Solo su computer e Android</span></li>
 <li class="ha-pc ha-android ha-ios"><img src="icone/tiroallapapera.webp" alt="" width="96" height="96"><div><h3>Tiro alla Papera</h3><p>Spara alle papere della baracca e vinci cento pelouche.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Tiro-alla-Papera.exe">Scarica<small>15 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Tiro-alla-Papera.apk">Scarica<small>6,9 MB</small></a><a class="per ios" href="tiroallapapera/">Apri</a></li>
 <li class="ha-pc"><img src="icone/latomboladelloca.webp" alt="" width="96" height="96"><div><h3>La Tombola dell'Oca</h3><p>Ogni numero estratto fa correre le paperelle. Fino a 12 bambini.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/La-Tombola-dell-Oca.exe">Scarica<small>137 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
 <li class="ha-pc ha-android ha-ios"><img src="icone/100tris.webp" alt="" width="96" height="96"><div><h3>100Tris</h3><p>Il tris con cento tabelloni diversi. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/100Tris.exe">Scarica<small>45 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/100Tris.apk">Scarica<small>38 MB</small></a><a class="per ios" href="100tris/">Apri</a></li>
@@ -59,20 +91,29 @@ a.per small { font-size: 15px; font-weight: normal; }
 <li class="ha-pc ha-android ha-ios"><img src="icone/forzaquack.webp" alt="" width="96" height="96"><div><h3>ForzaQuack!</h3><p>Metti in fila quattro dischi prima dell'altro. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/ForzaQuack.exe">Scarica<small>10 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/ForzaQuack.apk">Scarica<small>2,6 MB</small></a><a class="per ios" href="forzaquack/">Apri</a></li>
 <li class="ha-pc ha-android ha-ios"><img src="icone/paperdama.webp" alt="" width="96" height="96"><div><h3>PaperDama</h3><p>La dama italiana con le papere. Da soli o in due.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PaperDama.exe">Scarica<small>10 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PaperDama.apk">Scarica<small>2,8 MB</small></a><a class="per ios" href="paperdama/">Apri</a></li>
 <li class="ha-pc ha-android"><img src="icone/nomicosepapere.webp" alt="" width="96" height="96"><div><h3>Nomi Cose Papere</h3><p>Nomi, cose e città, ognuno col suo telefono. Da 2 a 6 giocatori.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Nomi-Cose-Papere.exe">Scarica<small>10 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Nomi-Cose-Papere.apk">Scarica<small>3,0 MB</small></a><span class="per ios no">Solo su computer e Android</span></li>
-</ul>
-<h2>Altri programmi</h2>
+</ul></section>
+<section class="pagina" id="p-utilita"><h2 tabindex="-1">Utilità</h2>
+<ul>
+<li class="ha-android ha-ios"><img src="icone/diariodivita.webp" alt="" width="96" height="96"><div><h3>Diario di Vita</h3><p>I tuoi ricordi, le foto e una biblioteca da leggere.</p></div><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/DiarioDiVita.apk">Scarica<small>14 MB</small></a><a class="per ios" href="diario/">Apri</a><span class="per pc no">Solo su Android e iPhone</span></li>
+<li class="ha-pc ha-android ha-ios"><img src="icone/piantalapianta.webp" alt="" width="96" height="96"><div><h3>PiantaLaPianta</h3><p>Orto, frutteto e piante di casa: cosa fare, giorno per giorno.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PiantaLaPianta-PC.html">Scarica<small>2,5 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PiantaLaPianta.apk">Scarica<small>0,7 MB</small></a><a class="per ios" href="pianta/">Apri</a></li>
+<li class="ha-android"><img src="icone/listadellaspesa.webp" alt="" width="96" height="96"><div><h3>Lista della Spesa</h3><p>La lista della spesa sempre in tasca.</p></div><a class="per android" href="https://github.com/Ducky1978/Listadellaspesa/releases/latest/download/ListaDellaSpesa.apk">Scarica<small>6,3 MB</small></a><span class="per pc no">Solo su Android</span><span class="per ios no">Solo su Android</span></li>
+<li class="ha-pc ha-android"><img src="icone/sololalampadina.webp" alt="" width="96" height="96"><div><h3>Solo la Lampadina</h3><p>Ricette tradizionali, e idee per svuotare il frigo.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/SoloLaLampadina-Setup.exe">Scarica<small>64 MB</small></a><a class="per android" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/SoloLaLampadina.apk">Scarica<small>14 MB</small></a><span class="per ios no">Solo su computer e Android</span></li>
+</ul></section>
+<section class="pagina" id="p-pc"><h2 tabindex="-1">Per il PC</h2>
 <ul>
 <li class="ha-pc"><img src="icone/pcscattante.webp" alt="" width="96" height="96"><div><h3>PC Scattante</h3><p>Rende più svelti i vecchi portatili.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PC-Scattante.exe">Scarica<small>0,1 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
 <li class="ha-pc"><img src="icone/pcscattanteperwindows7.webp" alt="" width="96" height="96"><div><h3>PC Scattante per Windows 7</h3><p>Lo stesso, per i computer con Windows 7.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PC-Scattante-Windows7.exe">Scarica<small>0,1 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
 <li class="ha-pc"><img src="icone/primathunder.webp" alt="" width="96" height="96"><div><h3>PrimaThunder</h3><p>Copia il disco di un computer su un altro, col cavo di rete.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/PrimaThunder.exe">Scarica<small>0,1 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
-<li class="ha-pc"><img src="icone/paperaperroblox.webp" alt="" width="96" height="96"><div><h3>Papera per Roblox</h3><p>La papera gialla da usare in Roblox Studio.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Papera-gioco-di-prova.rbxlx">Scarica<small>0,3 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
-</ul>
-<h2>Da stampare in 3D</h2>
+</ul></section>
+<section class="pagina" id="p-creazioni"><h2 tabindex="-1">Creazioni</h2>
 <ul>
 <li class="ha-pc ha-android ha-ios"><img src="icone/trofeo3d.webp" alt="" width="96" height="96"><div><h3>Il trofeo della Papera intero</h3><p>Un blocco unico, alto 24 cm.</p></div><a class="per pc android ios" href="trofeo/Trofeo-della-Papera-intero.zip" download>Scarica<small>46 MB</small></a></li>
 <li class="ha-pc ha-android ha-ios"><img src="icone/trofeo3d.webp" alt="" width="96" height="96"><div><h3>Il trofeo della Papera a pezzi</h3><p>In 14 pezzi che si montano a incastro, alto 33 cm.</p></div><a class="per pc android ios" href="trofeo/Trofeo-della-Papera.zip" download>Scarica<small>75 MB</small></a></li>
-</ul>
+<li class="ha-pc"><img src="icone/paperaperroblox.webp" alt="" width="96" height="96"><div><h3>Papera per Roblox</h3><p>La papera gialla da usare in Roblox Studio.</p></div><a class="per pc" href="https://github.com/Ducky1978/ducky1978.github.io/releases/latest/download/Papera-gioco-di-prova.rbxlx">Scarica<small>0,3 MB</small></a><span class="per android no">Solo su computer</span><span class="per ios no">Solo su computer</span></li>
+</ul></section>
 </main>
+<div class="passi"><button type="button" id="indietro">&#9664; Indietro</button><button type="button" id="casa">Home</button><button type="button" id="avanti">Avanti &#9654;</button></div>
+<canvas id="effetti" aria-hidden="true"></canvas><div class="righe" aria-hidden="true"></div>
 <script>
 // accanto a ogni tasto, il pulsante che copia il link
 (function () {
@@ -87,11 +128,6 @@ a.per small { font-size: 15px; font-weight: normal; }
 })();
 </script>
 <script>
-const U = navigator.userAgent, tasti = [...document.querySelectorAll("nav button")], scegli = d => { document.body.className = d; for (const b of tasti) b.setAttribute("aria-pressed", b.dataset.d === d); };
-for (const b of tasti) b.onclick = () => scegli(b.dataset.d);
-scegli(/Android/.test(U) ? "android" : /iPhone|iPad|iPod/.test(U) || /Mac/.test(U) && navigator.maxTouchPoints > 1 ? "ios" : "pc");
-</script>
-<script>
 // le copie dei giochi salvate su iPhone e iPad: se una e' vecchia si toglie, e il gioco si riprende la nuova. Salvataggi e pagine scritte non si toccano
 (function () {
   if (!("caches" in window) || !("serviceWorker" in navigator)) return;
@@ -102,6 +138,129 @@ scegli(/Android/.test(U) ? "android" : /iPhone|iPad|iPod/.test(U) || /Mac/.test(
           return r.unregister().then(function () { return Promise.all(k.map(function (n) { return caches.delete(n); })); }); }); }); }).catch(function () {}); }
   [].forEach.call(document.querySelectorAll("a.ios"), function (a) { var f = via(a), ok = false; f.then(function () { ok = true; });
     a.addEventListener("click", function (e) { if (ok || e.ctrlKey || e.metaKey) return; e.preventDefault(); Promise.race([f, new Promise(function (s) { setTimeout(s, 3000); })]).then(function () { location.href = a.href; }); }); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var D = document, Q = function (s, r) { return [].slice.call((r || D).querySelectorAll(s)); }, $ = function (i) { return D.getElementById(i); };
+  var fermo = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, U = navigator.userAgent;
+  // dispositivo
+  var tasti = Q(".dove button");
+  function scegli(d) { D.body.className = d; tasti.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.d === d); }); }
+  tasti.forEach(function (b) { b.onclick = function () { scegli(b.dataset.d); }; });
+  scegli(/Android/.test(U) ? "android" : /iPhone|iPad|iPod/.test(U) || /Mac/.test(U) && navigator.maxTouchPoints > 1 ? "ios" : "pc");
+
+  // segni della pioggia
+  var SEGNI = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜ0123456789".split(""), NS = SEGNI.length, dado = function (n) { return Math.random() * n | 0; };
+  function foglio(c, col) { var t = D.createElement("canvas"), g; t.width = c * NS; t.height = c; g = t.getContext("2d"); g.fillStyle = col; g.font = "bold " + Math.round(c * .96) + "px 'MS Gothic','Hiragino Sans',monospace"; g.textAlign = "center"; g.textBaseline = "middle"; SEGNI.forEach(function (s, i) { g.fillText(s, c * i + c / 2, c * .54); }); return t; }
+
+  // titoli che si decifrano
+  function decifra(el, ms) {
+    var t = el.dataset.t || (el.dataset.t = el.textContent); el.setAttribute("aria-label", t); if (fermo) return; clearInterval(el._d); var t0 = Date.now();
+    el._d = setInterval(function () { var q = (Date.now() - t0) / ms, n = Math.floor(q * t.length), s = ""; if (q >= 1) { clearInterval(el._d); el.textContent = t; return; } for (var i = 0; i < t.length; i++) s += i < n || t[i] === " " ? t[i] : "<>/\\[]{}=+*#%&01379"[dado(20)]; el.textContent = s; }, 34);
+  }
+  Q("h1,h2").forEach(function (e) { e.dataset.t = e.textContent; });
+
+  // pagine
+  var PAG = Q(".pagina").map(function (p) { return p.id.slice(2); }), ora = "", cambio = null;
+  function quale() { var h = location.hash.slice(1); return PAG.indexOf(h) < 0 ? "home" : h; }
+  function mostra(n, primo) {
+    ora = n; Q(".pagina").forEach(function (p) { p.classList.toggle("qui", p.id === "p-" + n); p.classList.remove("entra"); });
+    D.querySelector(".dove").classList.toggle("qui", n !== "home");
+    Q(".menu a").forEach(function (a) { if (a.hash === "#" + n) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.scrollTo(0, 0); var p = $("p-" + n), t = p.querySelector("h1,h2"); if (!fermo) p.classList.add("entra"); decifra(t, 800); if (!primo) t.focus({ preventScroll: true });
+  }
+  function vai() { var n = quale(); clearTimeout(cambio); if (n === ora) return; if (fermo) return mostra(n); sipario(); cambio = setTimeout(function () { mostra(n); var m = D.querySelector("main"); m.classList.remove("scossa"); void m.offsetWidth; m.classList.add("scossa"); }, 330); }
+  function passo(k) { location.hash = PAG[(PAG.indexOf(quale()) + k + PAG.length) % PAG.length]; }
+  addEventListener("hashchange", vai); $("indietro").onclick = function () { passo(-1); }; $("avanti").onclick = function () { passo(1); }; $("casa").onclick = function () { location.hash = "home"; };
+  addEventListener("keydown", function (e) { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === "ArrowLeft") passo(-1); if (e.key === "ArrowRight") passo(1); });
+  Q(".pagina").forEach(function (p) { Q("li,.porta", p).forEach(function (e, i) { e.style.setProperty("--n", Math.min(i, 9)); }); });
+  D.querySelector("main").addEventListener("animationend", function (e) { if (e.animationName === "scossa") e.target.classList.remove("scossa"); });
+
+  // schede che si accendono e si inclinano
+  Q("li,.porta").forEach(function (e) {
+    var h = e.querySelector("h3");
+    function su(v) { var r = e.getBoundingClientRect(), x = (v.clientX - r.left) / r.width, y = (v.clientY - r.top) / r.height; e.style.setProperty("--x", x * 100 + "%"); e.style.setProperty("--y", y * 100 + "%"); if (!fermo && v.pointerType === "mouse") e.style.transform = "perspective(700px) rotateX(" + (.5 - y) * 9 + "deg) rotateY(" + (x - .5) * 9 + "deg) translateY(-3px)"; }
+    function giu() { e.classList.remove("su"); e.style.transform = ""; }
+    e.addEventListener("pointerenter", function (v) { e.classList.add("su"); su(v); if (h && v.pointerType === "mouse") decifra(h, 380); }); e.addEventListener("pointermove", su); e.addEventListener("pointerleave", giu); e.addEventListener("pointercancel", giu);
+  });
+
+  // pioggia di fondo
+  var P = $("pioggia"), p = P.getContext("2d"), F = $("effetti"), f = F.getContext("2d"), L, A, PX = 18, col = [], onda = null, dito = { x: -999, y: -999, t: 0 };
+  var verdi = foglio(PX, "#2BFF88"), bianchi = foglio(PX, "#F2FFF7"), gialli = foglio(PX, "#FFD927"), azzurri = foglio(PX, "#43B8F2");
+  function misura() {
+    var l = innerWidth, a = innerHeight; if (l === L && Math.abs(a - A) < 130 && a <= A) return; L = l; A = a; P.width = F.width = L; P.height = F.height = A; P.style.height = F.style.height = A + "px"; p.fillStyle = "#010604"; p.fillRect(0, 0, L, A);
+    col = []; for (var i = 0; i < Math.ceil(L / PX); i++) col.push({ y: -Math.random() * 50, v: .35 + Math.random() * .75 });
+  }
+  function goccia(k, c, x, y) { k.drawImage(c, dado(NS) * PX, 0, PX, PX, x, y, PX, PX); }
+  function piove(t) {
+    p.globalAlpha = 1; p.fillStyle = "rgba(1,6,4,.11)"; p.fillRect(0, 0, L, A); var forte = ora === "home" ? .5 : .34, vivo = t - dito.t < 1200;
+    for (var i = 0; i < col.length; i++) { var c = col[i], x = i * PX, y0 = Math.floor(c.y), y; c.y += c.v * (vivo && Math.abs(x - dito.x) < 70 ? 2.1 : 1); y = Math.floor(c.y);
+      if (y !== y0) { var n = vivo && Math.abs(x - dito.x) < 90 && Math.abs(y * PX - dito.y) < 130; p.globalAlpha = n ? 1 : forte; goccia(p, n ? bianchi : verdi, x, y * PX); }
+      if (c.y * PX > A && Math.random() < .06) { c.y = -dado(14); c.v = .35 + Math.random() * .75; } }
+    if (onda) { var q = (t - onda.t) / 1300, r = q * Math.max(L, A); if (q > 1) onda = null; else for (var k = 0; k < 46; k++) { var b = k / 46 * 6.283 + q; p.globalAlpha = (1 - q) * .9; goccia(p, k % 3 ? verdi : gialli, Math.round((onda.x + Math.cos(b) * r) / PX) * PX, Math.round((onda.y + Math.sin(b) * r) / PX) * PX); } }
+    p.globalAlpha = 1;
+  }
+
+  // scie, scintille, scariche e sipario
+  var scie = [], lampi = [], sip = null, sporco = false;
+  function scia(x, y, n, botto) { if (fermo) return; for (var i = 0; i < n && scie.length < 130; i++) { var b = Math.random() * 6.283, v = botto ? 90 + Math.random() * 230 : 14; scie.push({ x: x - PX / 2 + (botto ? 0 : dado(20) - 10), y: y - PX / 2, vx: Math.cos(b) * v, vy: Math.sin(b) * v + (botto ? 0 : 55), g: dado(NS), c: botto ? [verdi, gialli, azzurri, bianchi][dado(4)] : dado(4) ? verdi : bianchi, v: 1, d: botto ? .8 : .65 }); } }
+  function scarica(x0, y0, x1, y1) { var q = [[x0, y0]], n = 11; for (var i = 1; i < n; i++) q.push([x0 + (x1 - x0) * i / n + dado(60) - 30, y0 + (y1 - y0) * i / n + dado(44) - 22]); q.push([x1, y1]); lampi.push({ q: q, v: 1 }); }
+  function sipario() { var s = []; for (var i = 0; i < col.length; i++) s.push(Math.random() * .24); sip = { t: performance.now(), s: s }; for (var k = 0; k < 3; k++) scarica(-10, dado(A), L + 10, dado(A)); }
+  function effetti(t, dt) {
+    if (!scie.length && !lampi.length && !sip) { if (sporco) { f.clearRect(0, 0, L, A); sporco = false; } return; } f.clearRect(0, 0, L, A); sporco = true;
+    if (sip) { var q = (t - sip.t) / 1000; if (q > 1.05) sip = null; else for (var i = 0; i < sip.s.length; i++) { var g = Math.min(1, Math.max(0, (q - sip.s[i] * .5) / .2)) * (A + 40), s = Math.min(1, Math.max(0, (q - .36 - sip.s[i]) / .36)) * (A + 180) - 60, x = i * PX; if (g > s) { f.globalAlpha = .93; f.fillStyle = "#010604"; f.fillRect(x, Math.max(0, s), PX, g - Math.max(0, s)); f.globalAlpha = 1; for (var k = 0; k < 9; k++) { f.globalAlpha = 1 - k / 10; goccia(f, k ? verdi : bianchi, x, (q < .36 ? g - k * PX : s + k * PX)); } } } }
+    scie = scie.filter(function (e) { e.v -= dt / e.d; if (e.v <= 0) return false; e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 160 * dt; f.globalAlpha = e.v; f.drawImage(e.c, e.g * PX, 0, PX, PX, e.x, e.y, PX, PX); return true; });
+    lampi = lampi.filter(function (e) { e.v -= dt / .38; if (e.v <= 0) return false; [[9, "#2BFF88", .22], [4, "#7DFFB7", .6], [1.6, "#FFFFFF", 1]].forEach(function (z) { f.globalAlpha = z[2] * e.v; f.strokeStyle = z[1]; f.lineWidth = z[0]; f.beginPath(); e.q.forEach(function (a, i) { if (i) f.lineTo(a[0], a[1]); else f.moveTo(a[0], a[1]); }); f.stroke(); }); return true; });
+    f.globalAlpha = 1;
+  }
+  var ultimo = 0; addEventListener("pointermove", function (e) { dito.x = e.clientX; dito.y = e.clientY; dito.t = performance.now(); if (dito.t - ultimo > 26) { ultimo = dito.t; scia(e.clientX, e.clientY, 2); } }, { passive: true });
+  addEventListener("touchmove", function (e) { var q = e.touches[0]; dito.x = q.clientX; dito.y = q.clientY; dito.t = performance.now(); if (dito.t - ultimo > 26) { ultimo = dito.t; scia(q.clientX, q.clientY, 2); } }, { passive: true });
+  addEventListener("pointerdown", function (e) { dito.x = e.clientX; dito.y = e.clientY; dito.t = performance.now(); scia(e.clientX, e.clientY, 20, true); }, { passive: true });
+
+  // la papera: la pioggia la compone, bagliore, colori veri, si smaterializza e si ricomincia
+  var C = $("papera"), c = C.getContext("2d"), foto = new Image(), S = null, GIRO = 15.5, inizio = 0, visto = -1;
+  var liscio = function (a, b, t) { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function prepara() {
+    if (!foto.naturalWidth || !C.clientWidth) return; var d = Math.min(2, window.devicePixelRatio || 1), W = C.width = Math.round(C.clientWidth * d), H = C.height = Math.round(C.clientHeight * d), z = Math.max(6, Math.round(Math.min(W / 66, H / 48)));
+    var R = Math.floor(H * .84 / z), K = Math.round(R * foto.naturalWidth / foto.naturalHeight); if (K * z > W * .86) { K = Math.floor(W * .86 / z); R = Math.round(K * foto.naturalHeight / foto.naturalWidth); }
+    var X = Math.floor((W - K * z) / 2 / z) * z, Y = Math.floor((H - R * z) / 2 / z) * z, m = D.createElement("canvas"), g, q, i, j;
+    m.width = K; m.height = R; g = m.getContext("2d"); g.drawImage(foto, 0, 0, K, R); q = g.getImageData(0, 0, K, R).data;
+    var I = D.createElement("canvas"); I.width = K * z; I.height = R * z; I.getContext("2d").drawImage(foto, 0, 0, K * z, R * z);
+    var T = D.createElement("canvas"); T.width = K * z; T.height = R * z; g = T.getContext("2d"); g.font = "bold " + Math.round(z * 1.05) + "px 'MS Gothic','Hiragino Sans',monospace"; g.textAlign = "center"; g.textBaseline = "middle";
+    S = { W: W, H: H, z: z, X: X, Y: Y, K: K, R: R, I: I, T: T, v: foglio(z, "#2BFF88"), b: foglio(z, "#FFFFFF"), p: [], f: [] };
+    var att = []; for (i = 0; i < K; i++) att.push(Math.random() * 1.5);
+    for (j = 0; j < R; j++) for (i = 0; i < K; i++) { var o = (j * K + i) * 4; if (q[o + 3] < 90) continue; var lu = (q[o] * .3 + q[o + 1] * .59 + q[o + 2] * .11) / 255; g.fillStyle = "rgb(" + q[o] + "," + q[o + 1] + "," + q[o + 2] + ")"; g.fillText(SEGNI[dado(NS)], i * z + z / 2, j * z + z * .54);
+      S.p.push({ x: i * z, y: j * z, l: .22 + .78 * lu * lu, g: dado(NS), a: 1.3 + att[i] + j / R * 1.9 + Math.random() * .08, u: 11.4 + Math.random() * .9 + (1 - j / R) * 1.1, r: .6 + Math.random() * .9, o: Math.random() * 6.3 }); }
+    for (i = 0; i < Math.floor(W / z); i++) S.f.push({ v: 15 + Math.random() * 26, o: Math.random() * 90, n: 9 + dado(14), q: dado(99) });
+  }
+  var aloni = [$("a0"), $("a1"), $("a2")]; function luce(i, v) { v = Math.round(v * 50) / 50; if (aloni[i]._v !== v) { aloni[i]._v = v; aloni[i].style.opacity = v; } }
+  function segno(k, g, x, y) { c.drawImage(k, g * S.z, 0, S.z, S.z, x, y, S.z, S.z); }
+  function papera(t) {
+    if (!S) return; var z = S.z, i, j, e, righe = Math.ceil(S.H / z); c.clearRect(0, 0, S.W, S.H); if (fermo) t = 9;
+    var forza = .9 - .68 * liscio(3.6, 5.4, t) + .68 * liscio(11.3, 13, t), giro = Math.floor(t * 9), carica = liscio(4.5, 5.55, t), vera = liscio(5.5, 6.1, t), via = t > 11.3;
+    for (i = 0; i < S.f.length; i++) { e = S.f[i]; var bordo = Math.min(1, Math.min(i, S.f.length - 1 - i) / 9), testa = Math.floor((t * e.v + e.o) % (righe + e.n + 16)); for (j = 0; j < e.n; j++) { var y = testa - j; if (y < 0 || y >= righe) continue; c.globalAlpha = forza * bordo * (1 - j / e.n) * Math.min(1, Math.min(y + 1, righe - y) / 7); segno(j ? S.v : S.b, (e.q + y * 7 + (j % 4 ? 0 : giro)) % NS, i * z, y * z); } }
+    var resta = 1 - liscio(11.3, 12.3, t), polso = .85 + .15 * Math.sin(t * 3); luce(0, carica * (1 - vera) * resta); luce(1, vera * resta * polso);
+    if (!via) {
+      if (vera < 1) S.p.forEach(function (e) { var q = t - e.a; if (q < 0) return; c.globalAlpha = Math.min(1, e.l + carica * .5) * (1 - vera); segno(q < .13 ? S.b : S.v, (e.g + Math.floor(t * 3 + e.o) * (e.o > 4 ? 5 : 0)) % NS, S.X + e.x, S.Y + e.y); });
+      if (carica && vera < 1) { c.globalAlpha = carica * (1 - vera); c.drawImage(S.T, S.X, S.Y); }
+      if (vera) { c.globalAlpha = vera; var scatto = t % 2.3 < .13 && t > 7; if (scatto) for (j = 0; j < S.R; j += 4) c.drawImage(S.I, 0, j * z, S.K * z, 4 * z, S.X + (Math.sin(j * 9 + giro) * z * 1.4), S.Y + j * z, S.K * z, 4 * z); else c.drawImage(S.I, S.X, S.Y);
+        var riga = (t - 6.1) % 2.6 / 1.1; if (t > 6.2 && riga < 1) { var ry = Math.floor(riga * S.R) * z; c.globalAlpha = .8 * (1 - riga * .4); S.p.forEach(function (e) { if (e.y === ry || e.y === ry - z) segno(S.b, e.g, S.X + e.x, S.Y + e.y); }); } }
+    } else S.p.forEach(function (e) { var q = t - e.u; if (q < 0) { c.globalAlpha = 1; c.drawImage(S.I, e.x, e.y, z, z, S.X + e.x, S.Y + e.y, z, z); return; } if (q > 1.5) return; var y = S.Y + e.y + q * q * 190 * e.r * S.H / 420 * (z > 8 ? 1.3 : 1), x = S.X + e.x + Math.sin(e.o + q * 4) * q * z; c.globalAlpha = Math.max(0, 1 - q / 1.5); if (q < .45) c.drawImage(S.T, e.x, e.y, z, z, x, y, z, z); else segno(q < .55 ? S.b : S.v, (e.g + giro) % NS, x, y); });
+    var botto = Math.max(0, 1 - Math.abs(t - 5.55) / (t < 5.55 ? .18 : .6)); luce(2, fermo ? 0 : botto * .9);
+    c.globalAlpha = 1;
+  }
+  foto.onload = function () { prepara(); inizio = performance.now(); if (fermo) papera(9); }; foto.src = "papera_gomma.webp";
+
+  var prima = 0, conto = 0, attesa; addEventListener("resize", function () { misura(); clearTimeout(attesa); attesa = setTimeout(function () { if (S && Math.abs(C.clientWidth * Math.min(2, window.devicePixelRatio || 1) - S.W) > 3) { prepara(); if (fermo) papera(9); } }, 200); });
+  function batti(t) {
+    requestAnimationFrame(batti); if (D.hidden || t - prima < 30) return; var dt = Math.min(.1, (t - prima) / 1000); prima = t;
+    if (!(conto++ % 2)) piove(t); effetti(t, dt);
+    if (ora === "home" && !S && foto.naturalWidth) prepara();
+    if (ora === "home" && S && scrollY < C.offsetTop + C.clientHeight) { var q = typeof window.provaT === "number" ? window.provaT : (t - inizio) / 1000 % GIRO; if (visto < 5.55 && q >= 5.55 && q < 6.5) { var r = C.getBoundingClientRect(); onda = { t: t, x: r.left + r.width / 2, y: r.top + r.height / 2 }; scarica(r.left, r.top + dado(r.height), onda.x, onda.y); scarica(r.right, r.top + dado(r.height), onda.x, onda.y); scia(onda.x, onda.y, 40, true); } visto = q; papera(q); }
+  }
+  misura(); mostra(quale(), true); if (!fermo) requestAnimationFrame(batti);
 })();
 </script>
 </body>
