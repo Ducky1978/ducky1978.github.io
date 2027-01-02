@@ -1,10 +1,9 @@
-# Diario di Vita con il motore di Safari: WebKit di Playwright (pw) oppure Safari vero nell'iPad simulato (sim)
+# Tiro alla Papera con il motore di Safari: WebKit di Playwright (pw) oppure Safari vero nell'iPad simulato (sim)
 import sys, time, json, os
-U = "https://ducky1978.github.io/diario/"; M = sys.argv[1]; os.makedirs("esiti", exist_ok=True); D = open("esiti/%s.txt" % M, "w")
+U = "https://ducky1978.github.io/tiroallapapera/"; M = sys.argv[1]; os.makedirs("esiti", exist_ok=True); D = open("esiti/%s_tiro.txt" % M, "w")
 def dire(*a): print(*a, flush=True); D.write(" ".join(map(str, a)) + "\n"); D.flush()
-MIS = """JSON.stringify({w:innerWidth,h:innerHeight,ua:navigator.userAgent.slice(-60),err:window.__e||0,stack:typeof stack==='undefined'?0:stack,armed:typeof SEC==='undefined'?0:[SEC.armed,SEC.open],lock:document.getElementById('lockscr')?lockscr.hidden:0,disp:document.getElementById('shelfBody')?[getComputedStyle(shelfBody).display,getComputedStyle(shelfBody).gridTemplateColumns,getComputedStyle(shelfBody).gridTemplateRows]:0,r:['#shelf','#shelfBody','.h-top','#bk','.h-bottom','#bk .hrow','#cnd','#bk .spine','#sec','#lkOk'].map(s=>{const e=document.querySelector(s);if(!e)return s+' -';const r=e.getBoundingClientRect();return s+' '+[r.x,r.y,r.width,r.height].map(Math.round)}),testo:document.body.innerText.slice(0,80)})"""
-def giro(n, js, tocca, trascina, foto):
-    def c(s): return json.loads(js("JSON.stringify((()=>{const e=document.querySelector(%s);if(!e)return null;const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})())" % json.dumps(s)) or "null")
+STATO = "JSON.stringify({w:innerWidth,h:innerHeight,v:VI.nome,punti:scena.punti,colpi:scena.colpi,vinti:DATO.vinti,tempo:Math.round(scena.tempo),tela:[cv.width,cv.height],premi:BACHECA.ordine.filter(n=>PRE[n]&&PRE[n].im).length,chiaro:(()=>{const g=cv.getContext('2d'),d=g.getImageData(0,0,cv.width,cv.height).data;let s=0;for(let i=0;i<d.length;i+=4000)s+=d[i]+d[i+1]+d[i+2];return Math.round(s/(d.length/4000)/3)})(),err:window.__err||window.__e||0})"
+def giro(n, js, tocca, foto):
     def att(e, s):
         a = time.time()
         while time.time() - a < s:
@@ -13,44 +12,31 @@ def giro(n, js, tocca, trascina, foto):
             except Exception: pass
             time.sleep(.5)
         return False
-    def passo(x): foto("esiti/%s_%s_%s.png" % (M, n, x)); dire(n, x, js(MIS))
-    dire(n, "aperto", att("document.querySelector('#lk2')", 90)); passo("0")
-    js("lk1.value=lk2.value='papera';0"); tocca(*c("#lkOk")); dire(n, "chiuso a chiave", att("lockscr.hidden&&S.settings.pwd", 20)); time.sleep(3); passo("1")
-    k = c("#cnd")
-    if not k: dire("niente candela"); return
-    tocca(*k); time.sleep(.15); tocca(*k); dire(n, "lucchetto", att("!lockscr.hidden", 4)); time.sleep(1); passo("2")
-    js("window.lk1&&(lk1.value='papera');0"); k2 = c("#lkOk")
-    if k2: tocca(*k2)
-    dire(n, "candela pronta", att("SEC.armed", 12)); k = c("#cnd"); trascina(k[0], k[1], k[0], k[1] + 95); time.sleep(5); dire(n, "sportello", att("SEC.open", 3)); passo("3")
-    k = c("#sec .spg")
-    if k: tocca(*k); dire(n, "bosco", att("stack[stack.length-1]==='forest'", 8)); time.sleep(5); passo("4")
+    def punto(X, Y): r = json.loads(js("JSON.stringify((()=>{const r=cv.getBoundingClientRect();return [r.left+%s*r.width/W,r.top+%s*r.width/W]})())" % (X, Y))); tocca(r[0], r[1])
+    def zona(k): z = json.loads(js("JSON.stringify((()=>{const z=ZONE.find(z=>z.id==='%s');return z?[z.r[0]+z.r[2]/2,z.r[1]+z.r[3]/2]:null})())" % k) or "null"); dire(n, "tasto", k, bool(z)); z and punto(*z)
+    def passo(x): foto("esiti/%s_tiro_%s_%s.png" % (M, n, x)); dire(n, x, js(STATO))
+    dire(n, "aperto", att("window.pronto&&PEZZI", 90)); att("BACHECA.ordine.every(n=>PRE[n]&&PRE[n].im)", 40); js("(()=>{const a=document.querySelector('#a_casa button');a&&a.click()})();0"); passo("0")
+    for i in range(5): punto(1000, 656); time.sleep(1.1)
+    dire(n, "fine partita", att("VI.nome==='fine'", 25)); time.sleep(1.5); passo("1")
+    js("scena.punti=3000;salva();VI.t0=0;0"); zona("continua"); time.sleep(1); js("scena.colpi=0;scena.ultimo=T;0"); dire(n, "scelta", att("VI.nome==='fine'", 10)); time.sleep(1.5); passo("2")
+    p = js("VI.lista[0]&&VI.lista[0].nome"); zona(p); time.sleep(1); zona("prendi"); dire(n, "armadio", att("VI.nome==='bacheca'", 8)); time.sleep(2); passo("3"); zona("ics"); time.sleep(1.5); dire(n, "salvato", js("MEMORIA.getItem('tiroallapapera')"))
 if M == "pw":
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.webkit.launch()
-        for n, w, h in (("sdraiato", 1180, 820), ("piedi", 820, 1180)):
+        for n, w, h in (("ipad", 1180, 820), ("iphone", 844, 390)):
             try:
-                x = b.new_context(viewport={"width": w, "height": h}, has_touch=True, user_agent=p.devices["iPad Pro 11"]["user_agent"]); g = x.new_page()
+                x = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, has_touch=True, user_agent=p.devices["iPad Pro 11"]["user_agent"]); g = x.new_page()
                 g.add_init_script("window.__e=[];addEventListener('error',e=>__e.push(String(e.message)),true);addEventListener('unhandledrejection',e=>__e.push('p '+e.reason))"); g.goto(U)
-                def tra(a, b_, c_, d):
-                    g.mouse.move(a, b_); g.mouse.down()
-                    for i in range(1, 13): g.mouse.move(a, b_ + (d - b_) * i / 12); time.sleep(.03)
-                    g.mouse.up()
-                giro(n, g.evaluate, g.touchscreen.tap, tra, lambda f: g.screenshot(path=f))
+                giro(n, g.evaluate, g.touchscreen.tap, lambda f: g.screenshot(path=f))
             except Exception as e: dire(n, "FERMO", repr(e)[:600])
 else:
     from selenium import webdriver
     from selenium.webdriver.common.actions.action_builder import ActionBuilder
     from selenium.webdriver.common.actions.pointer_input import PointerInput
-    import subprocess
     o = webdriver.SafariOptions(); o.set_capability("platformName", "iOS"); o.set_capability("safari:useSimulator", True); o.set_capability("safari:deviceType", "iPad")
     d = webdriver.Safari(options=o); d.set_script_timeout(30)
-    def dito(*p):
-        a = ActionBuilder(d, mouse=PointerInput("touch", "dito"), duration=60); q = a.pointer_action; q.move_to_location(int(p[0][0]), int(p[0][1])); q.pointer_down()
-        for z in p[1:]: q.move_to_location(int(z[0]), int(z[1]))
-        q.pause(.05); q.pointer_up(); a.perform()
-    def foto(f): d.save_screenshot(f); subprocess.run(["xcrun", "simctl", "io", "booted", "screenshot", f.replace(".png", "_schermo.png")])
-    try:
-        d.get(U); giro("ipad", lambda s: d.execute_script("return eval(arguments[0])", s), lambda x, y: dito((x, y)), lambda a, b, c, e: dito(*[(a, b + (e - b) * i / 10) for i in range(11)]), foto)
+    def dito(x, y): a = ActionBuilder(d, mouse=PointerInput("touch", "dito"), duration=60); q = a.pointer_action; q.move_to_location(int(x), int(y)); q.pointer_down(); q.pause(.05); q.pointer_up(); a.perform()
+    try: d.get(U); giro("ipad", lambda s: d.execute_script("return eval(arguments[0])", s), dito, d.save_screenshot)
     except Exception as e: dire("FERMO", repr(e)[:900])
     d.quit()
