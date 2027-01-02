@@ -1,0 +1,26 @@
+ipad aperto True
+ipad 0 {"w":1180,"h":820,"v":"gioco","punti":0,"colpi":15,"vinti":[],"tempo":70,"tela":[2360,1328],"premi":101,"chiaro":90,"err":[]}
+ipad fine partita False
+ipad 1 {"w":1180,"h":820,"v":"gioco","punti":0,"colpi":13,"vinti":[],"tempo":64,"tela":[2360,1328],"premi":101,"chiaro":90,"err":[]}
+ipad tasto continua False
+ipad scelta False
+ipad 2 {"w":1180,"h":820,"v":"fine","punti":3000,"colpi":0,"vinti":[],"tempo":61,"tela":[2360,1328],"premi":101,"chiaro":72,"err":[]}
+ipad tasto squalo True
+ipad tasto prendi False
+ipad armadio False
+ipad 3 {"w":1180,"h":820,"v":"fine","punti":3000,"colpi":0,"vinti":[],"tempo":61,"tela":[2360,1328],"premi":101,"chiaro":55,"err":[]}
+ipad tasto ics True
+ipad FERMO Error("Page.evaluate: ReferenceError: Can't find variable: MEMORIA")
+iphone aperto True
+iphone 0 {"w":844,"h":390,"v":"gioco","punti":0,"colpi":15,"vinti":[],"tempo":70,"tela":[1387,780],"premi":101,"chiaro":90,"err":[]}
+iphone fine partita False
+iphone 1 {"w":844,"h":390,"v":"gioco","punti":500,"colpi":13,"vinti":[],"tempo":54,"tela":[1387,780],"premi":101,"chiaro":91,"err":[]}
+iphone tasto continua False
+iphone scelta True
+iphone 2 {"w":844,"h":390,"v":"fine","punti":3000,"colpi":0,"vinti":[],"tempo":52,"tela":[1387,780],"premi":101,"chiaro":57,"err":[]}
+iphone tasto squalo True
+iphone tasto prendi True
+iphone armadio True
+iphone 3 {"w":844,"h":390,"v":"bacheca","punti":0,"colpi":0,"vinti":["squalo"],"tempo":52,"tela":[1387,780],"premi":101,"chiaro":146,"err":[]}
+iphone tasto ics False
+iphone salvato {"punti":0,"vinti":["squalo"],"modo":15,"arma":3}
