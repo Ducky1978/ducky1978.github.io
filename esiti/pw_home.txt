@@ -1,0 +1,4 @@
+ipad ['p-giochi', 'p-utilita', 'p-pc', 'p-creazioni', 'p-home', 'p-utilita', 'p-pc', 'p-creazioni', 'p-giochi', 'p-home'] dispositivo ios sborda True errori []
+ipad apre https://ducky1978.github.io/?x=1798873987#giochi
+iphone ['p-giochi', 'p-utilita', 'p-pc', 'p-creazioni', 'p-home', 'p-utilita', 'p-pc', 'p-creazioni', 'p-giochi', 'p-home'] dispositivo ios sborda True errori []
+iphone apre https://ducky1978.github.io/?x=1798874025#giochi
